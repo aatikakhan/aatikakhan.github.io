@@ -39,7 +39,7 @@ Plain paragraphs, with **bold**, [links](https://example.com) and lists.
 - Drafts show at `npm run dev` and never on the live site. To publish, delete the `draft: true` line and push to `master`.
 - **If this repository is public, so is every draft pushed to it.** Keep anything private on your computer.
 - No computer nearby? On GitHub, open `posts/`, choose Add file, and commit to `master`.
-- The blog list, search, sitemap and feed update themselves. A new post shares the blog's image until you run `npm run og`.
+- The blog list, sitemap and feed update themselves. A new post shares the blog's image until you run `npm run og`.
 
 ## Where things live
 
@@ -48,7 +48,11 @@ Plain paragraphs, with **bold**, [links](https://example.com) and lists.
 - `posts/`: blog posts, one Markdown file each (`src/writing.js` turns them into pages)
 - `src/pages.js`: page templates and structured data
 - Client detail on this site must already be public. Don't add screenshots, module lists, figures or client data without the client's OK.
-- `src/demos.js`: the playable miniatures (Treasure Fox, PandaLogs, the chatbot), and `src/play.js`: the script that runs them
+- `src/scenes.js`: the drawing on each page
+- `src/play.js`: the ball and thread on every page, and the name on the home page
+- `src/finale.js`: the explosions when the ball hits a word
+- `src/sound.js`: the click and the swipe, and the speaker button
+- `src/touch.js`: the drawings and lines that can be handled
 - `src/styles.css`: styles, dark by default with a light theme
 
 Pushing to `master` deploys through GitHub Actions.

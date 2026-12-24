@@ -4,15 +4,14 @@ export const experiences = [
     company: 'Treasure Fox · USA (Remote)',
     period: 'Dec 2024 – Present',
     summary:
-      'Heading engineering as a one-person team on a B2B and B2C ecommerce marketplace for mid-century furniture. I own the app, the backend, the money flow, and the servers.',
+      'Heading engineering on a B2B and B2C ecommerce marketplace for mid-century furniture. I own the app, the backend, the money flow, and the servers.',
     contributions: [
       'Designed and built the backend with FastAPI and PostgreSQL, and deployed it to AWS with automated releases and separate staging and production.',
-      'Put Redis in front of the busiest pages, with a fallback to PostgreSQL if it goes down.',
-      'Moved slow work off the request. Bulk uploads run in the background and can be cancelled or resumed, and seller payouts are released on a schedule that can’t run twice at once.',
-      'Made Stripe webhooks safe to repeat. Each event is logged once, failed events can retry, and payouts carry idempotency keys. Covers Connect accounts, payouts, and subscriptions.',
-      'Shipped a photo scan that reads furniture with OpenAI and Gemini, then checks the result against verified records using vector search in PostgreSQL (pgvector).',
+      'Kept the busiest pages fast, and the product running when a dependency isn’t.',
+      'Built bulk upload for dealers and dependable seller payouts.',
+      'Built payments on Stripe: Connect accounts, payouts and subscriptions.',
+      'Shipped photo identification for furniture, together with the engineer who built the vision AI.',
     ],
-    tech: ['FastAPI', 'PostgreSQL', 'Redis', 'AWS', 'Stripe', 'pgvector', 'GitHub Actions', 'Flutter'],
     link: 'https://treasurefox.ai',
   },
   {
@@ -27,7 +26,6 @@ export const experiences = [
       'Shipped in-app payments with the PayPal SDK for transactions, negotiations, and subscriptions.',
       'Partnered with the UK web and backend teams so the product felt the same across platforms.',
     ],
-    tech: ['Flutter', 'PayPal', 'State management'],
     link: 'https://www.ebuygumm.co.uk/shop/Online_market_stall',
   },
   {
@@ -40,7 +38,6 @@ export const experiences = [
       'Shipped real-time messaging and custom project tracking so creators could share updates and manage deliverables with clients.',
       'Wrote production code aimed at long-term maintainability.',
     ],
-    tech: ['Flutter', 'Realtime messaging', 'iOS', 'Android'],
   },
   {
     role: 'Software Engineer',
@@ -53,7 +50,6 @@ export const experiences = [
       'Shipped a no-code analytics product spanning CMS, invoicing, and marketing tools, powered by DashX.',
       'Cut analytics setup from days to minutes.',
     ],
-    tech: ['Flutter', 'DashX', 'Analytics'],
     link: 'https://dashx.com/',
   },
   {
@@ -67,7 +63,6 @@ export const experiences = [
       'Shipped offline-first storage and sync with Hive.',
       'Designed the flow for people who are not technical.',
     ],
-    tech: ['iOS', 'RevenueCat', 'Hive'],
     link: 'http://machinelove.co',
   },
   {
@@ -81,7 +76,6 @@ export const experiences = [
       'Drove state management with BLoC.',
       'Kept the architecture clean and the app fast.',
     ],
-    tech: ['Flutter', 'Firebase', 'BLoC'],
     link: 'https://www.uryde.de/',
   },
   {
@@ -96,7 +90,6 @@ export const experiences = [
       'Shipped location tracking, image uploads, and payment-breakdown tracking.',
       'Rebuilt task lifecycle management and financial visibility for delivery agents.',
     ],
-    tech: ['Flutter', 'Firebase', 'Provider', 'Geolocation'],
     link: 'https://www.easeyourlife.in/',
   },
   {
@@ -109,7 +102,6 @@ export const experiences = [
       'Delivered mobile features as part of the core team.',
       'Migrated the React Native app to Flutter and redesigned the UX.',
     ],
-    tech: ['Flutter', 'React Native'],
   },
   {
     role: 'Flutter Developer (Intern)',
@@ -120,7 +112,6 @@ export const experiences = [
     contributions: [
       'Contributed as a Flutter developer on SuperWise’s construction project management app.',
     ],
-    tech: ['Flutter'],
   },
 ]
 

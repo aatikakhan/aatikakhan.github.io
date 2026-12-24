@@ -20,18 +20,25 @@ cpSync(join(root, 'public'), dist, { recursive: true })
 write('fonts/mona.woff2', read('node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2'))
 
 const css = read('src/styles.css').toString().replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '')
-const script = (name) => {
-  const code = read(`src/${name}.js`)
+const script = (name, ...parts) => {
+  const code = [...parts, name].map((part) => read(`src/${part}.js`)).join('\n;')
   const file = `${name}.${createHash('sha256').update(code).digest('hex').slice(0, 8)}.js`
   write(file, code)
   return file
 }
 const jsName = script('site')
-const playName = script('play')
+const playName = script('play', 'finale')
+const touchName = script('touch', 'sound')
 
 for (const page of pages) {
   const file = page.path === '/404' ? '404.html' : join(page.path.slice(1), 'index.html')
-  write(file, page.html({ css, jsName, playName }))
+  write(file, page.html({ css, jsName, playName, touchName }))
+}
+
+// Addresses that were public once keep working.
+const moved = { services: '/#services', 'blog/designing-a-marketplace-as-one-engineer': '/blog/designing-a-marketplace/' }
+for (const [from, to] of Object.entries(moved)) {
+  write(`${from}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="https://aatikakhan.github.io${to.split('#')[0]}"><meta http-equiv="refresh" content="0;url=${to}"><a href="${to}">This page has moved</a></html>`)
 }
 
 const listed = pages.filter((page) => !page.noindex)

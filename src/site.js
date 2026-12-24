@@ -1,4 +1,4 @@
-// The whole site works without this file. It adds the theme switch, search, filters, the story guide and the clocks.
+// The whole site works without this file. It adds the theme switch, filters, the article contents and the clocks.
 (() => {
   const root = document.documentElement
   const toggle = document.querySelector('.theme')
@@ -34,49 +34,6 @@
   // The phone menu shouldn't still be open after Back.
   const menu = document.getElementById('menu')
   addEventListener('pagehide', () => menu.hidePopover?.())
-
-  // Search: every page, plus each product. Press / anywhere.
-  const dialog = document.querySelector('.search')
-  const opener = document.querySelector('.find')
-  if (dialog?.showModal) {
-    const input = dialog.querySelector('input')
-    const list = dialog.querySelector('ul')
-    const none = dialog.querySelector('p')
-    const entries = JSON.parse(document.getElementById('places').textContent).map(([title, group, href, words]) => ({ title, group, href, words }))
-    const show = () => {
-      const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean)
-      const found = entries.filter((entry) => terms.every((term) => `${entry.title} ${entry.group} ${entry.words}`.toLowerCase().includes(term))).slice(0, 8)
-      list.replaceChildren(...found.map((entry) => {
-        const item = document.createElement('li')
-        const link = document.createElement('a')
-        const group = document.createElement('span')
-        link.href = entry.href
-        link.textContent = entry.title
-        group.textContent = entry.group
-        link.append(group)
-        item.append(link)
-        return item
-      }))
-      none.hidden = found.length > 0
-    }
-    const open = () => { input.value = ''; show(); dialog.showModal(); input.focus() }
-    opener.hidden = false
-    opener.addEventListener('click', open)
-    input.addEventListener('input', show)
-    dialog.addEventListener('click', (event) => { if (event.target === dialog || event.target.closest('a')) dialog.close() })
-    dialog.addEventListener('keydown', (event) => {
-      const links = [...list.querySelectorAll('a')]
-      const at = links.indexOf(document.activeElement)
-      if (event.key === 'Enter' && document.activeElement === input) { event.preventDefault(); links[0]?.click() }
-      if (event.key === 'ArrowDown') { event.preventDefault(); links[Math.min(at + 1, links.length - 1)]?.focus() }
-      if (event.key === 'ArrowUp') { event.preventDefault(); if (at > 0) links[at - 1].focus(); else input.focus() }
-    })
-    addEventListener('keydown', (event) => {
-      const typing = event.target.closest?.('input, textarea, [contenteditable]')
-      const wanted = (event.key === '/' && !typing) || (event.key === 'k' && (event.metaKey || event.ctrlKey))
-      if (wanted && !dialog.open) { event.preventDefault(); open() }
-    })
-  }
 
   // Work: show only the products that match.
   const filters = document.querySelector('.filters')
@@ -134,27 +91,8 @@
     }
   }
 
-  // Results: a title unscrambles itself when it's pointed at.
-  const signs = '#%&/\\<>=+*01'
-  for (const link of calm.matches ? [] : document.querySelectorAll('.results a')) {
-    const title = link.querySelector('strong')
-    const text = title.textContent
-    let timer = 0
-    link.addEventListener('pointerenter', (event) => {
-      if (event.pointerType !== 'mouse' || timer) return
-      let shown = 0
-      title.setAttribute('aria-label', text)
-      title.style.minHeight = `${title.offsetHeight}px`
-      timer = setInterval(() => {
-        shown += 1
-        title.textContent = [...text].map((letter, at) => (at < shown || letter === ' ' ? letter : signs[(at * 7 + shown * 3) % signs.length])).join('')
-        if (shown >= text.length) { clearInterval(timer); timer = 0; title.removeAttribute('aria-label'); title.style.minHeight = '' }
-      }, 26)
-    })
-  }
-
-  // Mark where the reader is: in the Treasure Fox story, and in an article's contents.
-  const follow = (links, box) => {
+  // Mark where the reader is: in an article's contents.
+  const follow = (links) => {
     const stops = links.map((link) => document.getElementById(link.hash.slice(1)))
     let waiting = false
     const update = () => {
@@ -165,16 +103,12 @@
       links.forEach((link, index) => {
         if (index === current) link.setAttribute('aria-current', 'true')
         else link.removeAttribute('aria-current')
-        link.classList.toggle('passed', index < current)
       })
-      if (box) box.classList.toggle('on', current >= 0 && stops.at(-1).getBoundingClientRect().bottom > line)
     }
     addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(update) } }, { passive: true })
     addEventListener('resize', update)
     update()
   }
-  const guide = document.querySelector('.guide')
-  if (guide) follow([...guide.children], guide)
   const contents = [...document.querySelectorAll('.toc a')]
   if (contents.length) follow(contents)
 
@@ -202,5 +136,29 @@
     }
     tick()
     setInterval(tick, 15000)
+  }
+
+  // Home: a row of work opens when the cursor or the keyboard reaches it. On a phone, scrolling does it.
+  const rows = [...document.querySelectorAll('.proof li')]
+  if (rows.length) {
+    const open = (row) => { for (const item of rows) item.classList.toggle('on', item === row) }
+    for (const row of rows) {
+      row.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') open(row) })
+      row.addEventListener('focusin', () => open(row))
+    }
+    if (matchMedia('(hover: none)').matches) {
+      const list = rows[0].parentElement
+      let queued = false
+      addEventListener('scroll', () => {
+        if (queued) return
+        queued = true
+        requestAnimationFrame(() => {
+          queued = false
+          const box = list.getBoundingClientRect()
+          const along = (innerHeight * 0.55 - box.top) / box.height
+          open(rows[Math.min(rows.length - 1, Math.max(0, Math.floor(along * rows.length)))])
+        })
+      }, { passive: true })
+    }
   }
 })()

@@ -1,4 +1,4 @@
-import { demos } from './demos.js'
+import { hasScene, scene } from './scenes.js'
 import { contact, education, experiences, products, volunteering } from './content.js'
 import { services } from './services.js'
 import { writing } from './writing.js'
@@ -30,7 +30,7 @@ const business = {
   '@type': 'ProfessionalService',
   '@id': `${SITE}/#services`,
   name: 'Aatika Khan, product engineering and consulting',
-  url: `${SITE}/services/`,
+  url: `${SITE}/`,
   image: `${SITE}/og/home.png`,
   founder: { '@id': PERSON },
   areaServed: 'Worldwide',
@@ -56,15 +56,10 @@ const crumbs = (...trail) => ({
 // ---------- icons ----------
 
 const drawn = {
-  arrow: '<path d="M4 12h16M14 6l6 6-6 6"/>',
-  out: '<path d="M7 17 17 7M8 7h9v9"/>',
-  call: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/>',
-  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>',
-  download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
-  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
   up: '<path d="M12 20V4M6 10l6-6 6 6"/>',
   menu: '<path d="M4 8.5h16M4 15.5h16"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  sound: '<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="m16 9.5 5 5m0-5-5 5"/>',
   sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>',
   moon: '<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/>',
 }
@@ -80,12 +75,15 @@ const icon = (name) => logos[name]
 // ---------- shell ----------
 
 const nav = [
-  ['Services', '/services/', 'services'],
+  ['Services', '/#services', 'services'],
   ['Work', '/work/', 'work'],
   ['Blog', '/blog/', 'blog'],
   ['Resume', '/resume/', 'resume'],
   ['Contact', '/contact/', 'contact'],
 ]
+
+// A ball on a thread along the bottom of the screen, and the words it can strike when the bar is folded away.
+const thread = `<div class="thread"><nav aria-hidden="true">${nav.map(([label, href]) => `<a href="${href}" tabindex="-1">${label}</a>`).join('')}<a href="${contact.call}" tabindex="-1">Book</a></nav><svg aria-hidden="true"><path class="string"/></svg><div class="ball" aria-hidden="true"><svg viewBox="0 0 56 56"><path stroke-width="4.5" d="M25.5 11.5H30.5"/><path d="M28 10C28 4 33 1 39 5"/><path class="spark" d="M39 -2V1M39 9V12M32 5H35M43 5H46M34 0L36 2M42 8L44 10M44 0L42 2"/></svg></div></div>`
 
 const hints = {
   services: 'Leadership, AI, apps, go-to-market',
@@ -98,28 +96,13 @@ const hints = {
 const oldLinks =
   "<script>(function(l){var m=(l.hash.match(/^#(blog.*|contact)$/)||l.search.match(/^\\?\\/(blog[^&]*)/)||[])[1];if(m)l.replace('/'+m.replace(/\\/$/,'')+'/')})(location)</script>"
 
-// What the search box looks through: [title, group, link, extra words].
-const also = { 'United Kingdom': 'UK', 'United States': 'US USA' }
-const places = JSON.stringify([
-  ...services.map((item) => [item.name, 'Services', `/services/${item.slug}/`, item.short]),
-  ...products.map((item) => [item.name, 'Work', item.study || `/work/#${id(item.name)}`, `${item.place} ${also[item.place] ?? ''} ${item.tags} ${item.stack}`]),
-  ...writing.map((essay) => [essay.title, 'Writing', `/blog/${essay.slug}/`, 'blog notes']),
-  ['Resume', 'About', '/resume/', 'cv experience education community'],
-  ['Contact', 'About', '/contact/', 'email hire'],
-  ['Book a call', 'About', contact.call, 'meeting'],
-  ['LinkedIn', 'About', contact.linkedin, ''],
-  ['GitHub', 'About', contact.github, 'code'],
-  ['X', 'About', contact.twitter, 'twitter'],
-]).replace(/</g, '\\u003c')
-
 const nextUp = (label, title, href) =>
-  `<a class="next-up" href="${href}"><span>${label}</span><strong>${esc(title)}</strong>${icon('arrow')}</a>`
+  `<a class="next-up" href="${href}"><span>${label}</span><strong>${esc(title)}</strong></a>`
 
-const ending = (heading = 'Tell me what you’re building.', text = '') => `
+const ending = (heading = 'Tell me what you’re building.') => `
 <section class="end">
   <h2>${heading}</h2>
-  ${text ? `<p>${text}</p>` : ''}
-  <div class="actions"><a class="btn" href="${contact.call}">${icon('call')}Book a call</a><a href="mailto:${contact.email}">${icon('mail')}${contact.email}</a></div>
+  <div class="actions"><a class="btn" href="${contact.call}">Book a call</a><a href="mailto:${contact.email}">${contact.email}</a></div>
 </section>`
 
 const page = ({ path, key, title, description, main, graph = [], og, article = false, noindex = false, end = ending() }) => ({
@@ -129,7 +112,7 @@ const page = ({ path, key, title, description, main, graph = [], og, article = f
   noindex,
   og,
   key,
-  html: ({ css, jsName, playName }) => `<!doctype html>
+  html: ({ css, jsName, playName, touchName }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -157,25 +140,25 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <style>${css}</style>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
-<script src="/${jsName}" defer></script>${main.includes('class="demo"') ? `
-<script src="/${playName}" defer></script>` : ''}
+<script src="/${jsName}" defer></script>
+<script src="/${touchName}" defer></script>
+<script src="/${playName}" defer></script>
 </head>
 <body data-page="${key}"${key === 'home' ? ' class="home"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="me" href="/"><i aria-hidden="true"><b></b><b></b><b></b></i>Aatika Khan</a>
   <nav aria-label="Main"><ul>${nav.map(([label, href, name]) => `<li><a href="${href}"${name === key ? ` aria-current="${href === path ? 'page' : 'true'}"` : ''}><span data-text="${label}">${label}</span></a></li>`).join('')}</ul></nav>
-  <div class="tools"><button class="find" type="button" aria-label="Search the site" aria-keyshortcuts="/" hidden>${icon('search')}</button><button class="theme" type="button" aria-label="Use the light theme" hidden>${icon('sun')}${icon('moon')}</button><a class="book" href="${contact.call}">Book a call</a><button class="open" type="button" popovertarget="menu" aria-label="Open the menu">${icon('menu')}</button></div>
+  <div class="tools"><button class="theme" type="button" aria-label="Use the light theme" hidden>${icon('sun')}${icon('moon')}</button><button class="sound" type="button" aria-label="Sound" aria-pressed="false" hidden>${icon('sound')}</button><a class="book" href="${contact.call}">Book a call</a><button class="open" type="button" popovertarget="menu" aria-label="Open the menu">${icon('menu')}</button></div>
 </header>
 <div id="menu" popover aria-label="Menu" role="dialog"><button type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close the menu" autofocus>${icon('close')}</button>
   <nav aria-label="Menu">${nav.map(([label, href, name]) => `<a href="${href}"${name === key ? ' aria-current="true"' : ''}><strong>${label}</strong><span>${hints[name]}</span></a>`).join('')}</nav>
-  <a class="btn" href="${contact.call}">${icon('call')}Book a call</a></div>
+  <a class="btn" href="${contact.call}">Book a call</a></div>
 <main id="main">${main}${end}</main>
 <footer class="foot">
-  <div class="base"><p id="now">In Bombay, working worldwide.</p><p><a href="${contact.linkedin}" aria-label="LinkedIn">${icon('linkedin')}</a><a href="${contact.github}" aria-label="GitHub">${icon('github')}</a><a href="${contact.twitter}" aria-label="X">${icon('x')}</a><a class="up" href="#main" aria-label="Back to top">${icon('up')}</a></p></div>
+  <div class="base"><p id="now">In Bombay, working worldwide.</p><p>${path === '/contact/' ? '' : `<a href="${contact.linkedin}" aria-label="LinkedIn">${icon('linkedin')}</a><a href="${contact.github}" aria-label="GitHub">${icon('github')}</a><a href="${contact.twitter}" aria-label="X">${icon('x')}</a>`}<a class="up" href="#main" aria-label="Back to top">${icon('up')}</a></p></div>
 </footer>
-<script type="application/json" id="places">${places}</script>
-<dialog class="search" aria-label="Search the site"><form method="dialog"><label>${icon('search')}<input type="search" placeholder="Try “chatbot” or “pharma”" aria-label="Search the site" autocomplete="off" enterkeyhint="go"></label><button aria-label="Close">Esc</button></form><ul></ul><p hidden>Nothing here by that name. <a href="${contact.call}">Ask me directly</a></p></dialog>
+${thread}
 </body>
 </html>
 `,
@@ -189,14 +172,13 @@ const folds = (items) =>
   `<div class="folds">${items.map(([title, body]) => `<details><summary><h3>${esc(title)}</h3></summary><p>${esc(body)}</p></details>`).join('')}</div>`
 
 const system = [
-  ['Clients', [['Flutter app', 'iOS and Android'], ['Admin panel', 'settings and reviews']]],
-  ['Edge', [['Reverse proxy', 'web and live traffic']]],
-  ['API', [['FastAPI monolith', 'routers and services'], ['In-process jobs', 'bulk scans and seller payouts']]],
-  ['Data', [['PostgreSQL', 'source of truth and vector search'], ['Redis', 'fast copies of busy pages'], ['Private storage', 'photos and media']]],
-  ['External', [['Stripe', 'payments, Connect, subscriptions'], ['Delivery partners', 'parcel, freight, white-glove'], ['AI models', 'vision and assistant'], ['Notifications', 'push and email']]],
+  ['People', [['Buyers and sellers'], ['The team']]],
+  ['Product', [['App'], ['Website']]],
+  ['Core', [['One application'], ['One source of truth']]],
+  ['Partners', [['Payments'], ['Delivery'], ['AI']]],
 ]
-const diagram = `<figure class="sys" aria-label="Treasure Fox architecture">${system
-  .map(([label, boxes]) => `<div><b>${label}</b><ul>${boxes.map(([name, note]) => `<li>${name}<small>${note}</small></li>`).join('')}</ul></div>`)
+const diagram = `<figure class="sys" aria-label="A marketplace in four layers">${system
+  .map(([label, boxes]) => `<div><b>${label}</b><ul>${boxes.map(([name, note]) => `<li>${name}${note ? `<small>${note}</small>` : ''}</li>`).join('')}</ul></div>`)
   .join('')}</figure>`
 
 const grid = (items) =>
@@ -204,31 +186,36 @@ const grid = (items) =>
 
 // ---------- pages ----------
 
-// The home page story: Treasure Fox, one layer at a time.
-const chapters = [
-  ['app', 'The app', 'iOS and Android from one Flutter codebase.', ['Photograph it, list it, sell it, ship it', 'Offers and messages in chat', 'Bulk upload for dealers'], '/services/flutter-app-development/'],
-  ['backend', 'The backend', 'Payments, chat, search and AI, working as one system.', ['FastAPI and PostgreSQL', 'Redis for the busiest screens', 'Background jobs you can cancel or resume'], '/services/backend-cloud-development/'],
-  ['payments', 'The money', 'Every charge happens once.', ['Held until the buyer has seen the piece', 'Seller payouts, refunds and disputes', 'Repeated webhooks change nothing'], '/services/stripe-payments/'],
-  ['ai', 'The intelligence', 'AI that checks its own answers.', ['Every scan checked against verified records', 'Vector search with pgvector', 'A failed scan costs the user nothing'], '/services/ai-product-development/'],
-  ['servers', 'The servers', 'Deployed, watched and fixed by me.', ['Hosted on AWS', 'Separate staging and production', 'Automated deploys with GitHub Actions'], '/services/backend-cloud-development/'],
+// The home page: the work. Each row opens by itself as the reader reaches it. [drawing, name, line, role and place, what I did, link]
+const featured = [
+  ['treasure-fox', 'Treasure Fox', 'A marketplace for mid-century furniture', 'Founding engineer, US', ['Architecture', 'Backend and cloud', 'iOS and Android', 'Payments and payouts'], '/work/treasure-fox/'],
+  ['pandalogs', 'PandaLogs', 'Pharma factories and labs, off paper', 'Product engineering, India', ['Electronic logbooks', 'E-signatures', 'Offline sync', '21 CFR Part 11'], '/work/pandalogs/'],
+  ['ebuygumm', 'eBUYgumm', 'Reselling, with listing about 50% faster', 'Head of mobile, UK', ['A new listing flow', 'Saved drafts', 'PayPal payments'], '/work/#ebuygumm'],
+  ['easeyourlife', 'Easeyourlife', 'Deliveries, 22% more of them on time', 'Mobile, India', ['Live location', 'Task tracking', 'Clear payments'], '/work/#easeyourlife'],
 ]
 
-// What changed because of the work, most important first.
-const results = [
-  ['One engineer, whole product', 'Treasure Fox, US', 'The only engineer on a live marketplace: app, backend, payments and servers.', '/work/treasure-fox/', 'Flutter, FastAPI, PostgreSQL, Stripe, AWS'],
-  ['No skipped steps', 'PandaLogs, India', 'A suite that takes pharma factories and labs off paper.', '/work/pandalogs/', 'E-logbooks, e-signatures, offline sync'],
-  ['50% faster listing', 'eBUYgumm, UK', 'Headed mobile and redesigned how people list what they sell.', '/work/#ebuygumm', 'Flutter, PayPal'],
-  ['22% more on time', 'Easeyourlife, India', 'Rebuilt the delivery app with live location and notifications.', '/work/#easeyourlife', 'Flutter, Firebase, geolocation'],
-  ['Led the mobile app', 'foriio, Japan', 'Realtime messaging and project tracking for creatives and their clients.', '/work/#foriio', 'Flutter, realtime messaging'],
-  ['Built from zero', 'uRyde, Germany', 'Ride sharing for people and organisations.', '/work/#uryde', 'Flutter, Firebase, BLoC'],
+// Every service, as one sentence.
+const can = [
+  ['lead your team', 'head-of-engineering'],
+  ['be your CTO', 'fractional-cto'],
+  ['check your plans', 'technical-consulting'],
+  ['launch your idea', 'product-development'],
+  ['build your marketplace', 'marketplace-development'],
+  ['set up your payments', 'stripe-payments'],
+  ['ship your apps', 'flutter-app-development'],
+  ['steady your backend', 'backend-cloud-development'],
+  ['take pharma off paper', 'business-software'],
+  ['build your custom LLM', 'ai-product-development'],
+  ['train your chatbot', 'chatbot-development'],
+  ['sort out your revenue model', 'go-to-market'],
 ]
 
-// Straight from the engineering notes.
-const curious = [
-  ['What if two people buy the same chair?', 'The first payment wins and the second is refunded in full, automatically. Locking the chair would stop that, but someone who wandered off mid-checkout could then block a real sale.', '/blog/payments-escrow-and-delivery-design/'],
-  ['What if Stripe says the same thing twice?', 'Nothing happens. Each event is claimed once by its ID, so the second copy is ignored.', '/blog/payments-escrow-and-delivery-design/'],
-  ['Why doesn’t the photo search know where a chair is from?', 'Because a photo never says “Denmark”. Countries, names and years stay out of the search, so it only compares what a camera can see.', '/blog/scans-listings-and-search-design/'],
-  ['What if Redis falls over?', 'Pages get slightly slower and read from PostgreSQL instead. No money is lost.', '/blog/scans-listings-and-search-design/'],
+// Recommendations, word for word from LinkedIn. [words, name, role]
+const said = [
+  ['Aatika is extremely knowledgeable and works at a high level of refinement. I highly recommend.', 'James Adame', 'Design director, creator of Treasure Fox'],
+  ['Aatika’s technical expertise is top notch. Highly recommend her can-do attitude for any product role!', 'Naazneen Jatu', 'Software engineer'],
+  ['Conscientious and a pleasure to work with.', 'Timothy Kolke', 'Product design leader'],
+  ['Aatika is outstanding, working with her is just job get done', 'Suleman Ali', 'AI/ML engineer'],
 ]
 
 const home = page({
@@ -242,84 +229,22 @@ const home = page({
   main: `
 <section class="opening">
   <h1><span class="name">Aatika Khan</span> <span class="role">Fractional CTO and head of engineering</span></h1>
-  <div class="stripe" aria-hidden="true"></div>
-  <p class="lead">I take complex products from idea to market: payments, AI and regulated software. I head engineering at <a href="/work/treasure-fox/">Treasure Fox</a>. Try the pieces below.</p>
-  <div class="actions"><a class="btn" href="${contact.call}">${icon('call')}Book a call</a><a href="#results">See results</a></div>
+  <p class="lead">I build whole products, with your team or without one.</p>
+  <div class="actions"><a class="btn" href="${contact.call}">Book a call</a><a href="/resume/">Resume</a></div>
 </section>
-<div class="story">
-  <nav class="guide" aria-label="Layers of Treasure Fox">${chapters.map(([, title]) => `<a href="#${id(title)}"><span>${title}</span></a>`).join('')}</nav>
-  <div>
-${chapters.map(([key, title, line, facts, href]) => `  <section class="chapter" id="${id(title)}"><div><h2>${title}</h2><p class="lead">${line}</p><ul>${facts.map((fact) => `<li>${fact}</li>`).join('')}</ul><p><a href="${href}">I can build yours${icon('arrow')}</a></p></div>${demos[key]}</section>`).join('\n')}
-  </div>
-</div>
-<section class="closing"><h2>One product. One engineer.</h2><div class="actions"><a class="btn" href="/work/treasure-fox/">Read the case study</a><a href="https://treasurefox.ai/">Visit Treasure Fox${icon('out')}</a></div></section>
-<div class="shows">
-  <section class="chapter" id="off-paper"><div><h2>Pharma, off paper</h2><p class="lead">PandaLogs replaces paper logbooks in drug manufacturing.</p><ul><li>Digital logs that mirror the paper ones</li><li>Steps that can’t be skipped</li><li>Lab results calculated, checked and reported</li></ul><p><a href="/work/pandalogs/">Inside PandaLogs${icon('arrow')}</a></p></div>${demos.logbook}</section>
-  <section class="chapter" id="custom-ai"><div><h2>AI that knows your business</h2><p class="lead">It answers from your data, or says it can’t.</p><ul><li><a href="/services/chatbot-development/">Chatbots and assistants</a></li><li><a href="/services/ai-product-development/">RAG and custom LLMs</a></li><li>Documents and photos into data</li></ul><p><a href="/services/ai-product-development/">What I build with AI${icon('arrow')}</a></p></div>${demos.rag}</section>
-</div>
-<section class="section split"><h2>The roles I take on</h2>
-  ${grid([
-    ['Fractional CTO', 'I own the technical direction, the roadmap and the hard calls.', '/services/fractional-cto/'],
-    ['Head of engineering', 'I run the team, the standards and the delivery.', '/services/head-of-engineering/'],
-    ['Founding engineer', 'I take the product from nothing to live, then build the team around it.', '/services/product-development/'],
-    ['Technical advisor', 'I review the architecture, the quote or the codebase before you commit.', '/services/technical-consulting/'],
-  ])}
+<section class="section proof"><h2>Work</h2>
+  <ul>${featured.map(([picture, name, line, role, did, href], index) => `<li${index ? '' : ' class="on"'}><a href="${href}"><strong>${name}</strong><span>${line}</span><small>${role}</small><span class="inside"><span class="did">${did.map((item) => `<span>${item}</span>`).join(' ')}</span>${scene(picture).replaceAll('div', 'span')}</span></a></li>`).join('')}</ul>
+  <p><a href="/work/">All ten products</a></p>
 </section>
-<section class="section split"><h2>Bring the idea. I’ll bring the rest</h2>
-  <div>${grid([
-    ['Plan', 'One conversation becomes a scope, an architecture and a first release.'],
-    ['Build', 'Alone when that’s fastest: app, backend, AI, payments, servers.'],
-    ['Lead', 'When it needs more hands, I head the team, split the work and review it.'],
-    ['Launch', 'Positioning, pricing and the first customers. Then I stay, fix and decide what’s next with you.', '/services/go-to-market/'],
-  ])}<div class="actions"><a class="btn" href="/services/product-development/">How I’d start</a><a href="/services/fractional-cto/">Lead my team</a></div></div>
+<section class="section offers" id="services"><h2 class="spoken">What I can do for you</h2>
+  <p>I can ${can.map(([words, slug], index) => `${index === can.length - 1 ? 'and ' : ''}<a href="/services/${slug}/">${words}</a>${index === can.length - 1 ? '.' : ','}`).join(' ')}</p>
+  <p class="four" hidden>${[['Lead', 'fractional-cto'], ['Build', 'product-development'], ['AI', 'ai-product-development'], ['Launch', 'go-to-market']].map(([word, slug]) => `<a href="/services/${slug}/">${word}</a>`).join(' ')}</p>
 </section>
-<section class="section" id="results"><h2>Seven years, six countries, real results</h2>
-  <ul class="results">${results.map(([result, place, text, href, stack]) => `<li><a href="${href}"><strong>${result}</strong><b>${place}</b><span>${text}</span><em>${stack}${icon('arrow')}</em></a></li>`).join('')}</ul>
-</section>
-<section class="section split">
-  <h2>You’ll always know where things stand</h2>
-  <div>
-    <blockquote><p>“Conscientious and a pleasure to work with.”</p><footer>Timothy Kolke, product design leader, on <a href="${contact.linkedin}">LinkedIn</a></footer></blockquote>
-    ${grid([
-      ['Plain answers', 'I’ll say “you don’t need those services for now” when it’s true.'],
-      ['Decisions in writing', 'I explain the choice, the trade-off and what would change it. <a href="/blog/">Read a few</a>'],
-      ['At home with people', 'I co-founded Flutter Mumbai and directed Women Who Code Mumbai for three years.'],
-      ['Good with designers', 'I’ve built alongside designers, web teams and founders, remotely, since 2021.'],
-    ])}
-  </div>
-</section>
-<section class="section split">
-  <h2>Questions I couldn’t leave alone</h2>
-  <div class="folds">${curious.map(([question, answer, href]) => `<details><summary><h3>${question}</h3></summary><p>${answer} <a href="${href}">The full story</a></p></details>`).join('')}</div>
-</section>
-<section class="section"><h2>How I think</h2>${essayRows(writing.slice(0, 3))}</section>`,
+<section class="section said"><h2>From people I’ve worked with</h2>
+  <ul>${said.map(([words, name, role]) => `<li><blockquote><footer><b>${name}</b> ${role}</footer><p>“${words}”</p></blockquote></li>`).join('')}</ul>
+  <p class="more"><a href="${contact.linkedin}">Read them on LinkedIn</a></p>
+</section>`,
 })
-
-const servicesIndex = page({
-  path: '/services/',
-  key: 'services',
-  og: 'services',
-  title: 'Fractional CTO & Engineering Services | Aatika Khan',
-  description:
-    'Fractional CTO, head of engineering and consulting for complex products worldwide: AI and custom LLMs, marketplaces, payments and go-to-market.',
-  graph: [business, person, crumbs(['Services', '/services/'])],
-  main: `
-<section class="hero">
-  <div><h1>What I can do for you</h1><p class="lead">Lead your engineering, build the hard part, and take it to market.</p></div>
-</section>
-<section class="section offer">${['Lead', 'Build', 'AI', 'Launch'].map((group) => `<div><h2>${group}</h2><ul>${services.filter((item) => item.group === group).map((item) => `<li><a href="/services/${item.slug}/" data-say="${esc(item.short)}">${esc(item.label ?? item.name)}</a></li>`).join('')}</ul></div>`).join('')}</section>`,
-})
-
-const demoFor = {
-  'marketplace-development': 'app',
-  'stripe-payments': 'payments',
-  'flutter-app-development': 'app',
-  'ai-product-development': 'rag',
-  'chatbot-development': 'rag',
-  'business-software': 'scan',
-  'backend-cloud-development': 'backend',
-  'product-development': 'servers',
-}
 
 const servicePages = services.map((item, index) => {
   const after = services[(index + 1) % services.length]
@@ -333,14 +258,14 @@ const servicePages = services.map((item, index) => {
     graph: [
       { '@type': 'Service', name: item.name, serviceType: item.name, description: item.description, url: SITE + path, provider: { '@id': PERSON }, areaServed: 'Worldwide' },
       { '@type': 'FAQPage', mainEntity: item.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-      crumbs(['Services', '/services/'], [item.name, path]),
+      crumbs(['Services', '/#services'], [item.name, path]),
       person,
     ],
     main: `
-<section class="hero${demoFor[item.slug] ? ' with' : ''}">
-  <div><p class="crumbs"><a href="/services/">All services</a></p><h1>${esc(item.h1)}</h1><p class="lead">${esc(item.intro)}</p>
-  <div class="actions"><a class="btn" href="${contact.call}">${icon('call')}Book a call</a></div></div>
-  ${demos[demoFor[item.slug]] ?? ''}
+<section class="hero with">
+  <div><p class="crumbs"><a href="/#services">All services</a></p><h1>${esc(item.h1)}</h1><p class="lead">${esc(item.intro)}</p>
+  <div class="actions"><a class="btn" href="${contact.call}">Book a call</a></div></div>
+  ${scene(item.slug)}
 </section>
 <section class="section split"><h2>What you get</h2>${grid(item.gets.map(([title, body]) => [title, esc(body)]))}</section>
 <section class="section split"><h2>${esc(item.proof.heading)}</h2><div class="stack"><p class="lead">${esc(item.proof.text)}</p><p><a href="${item.proof.href}">${esc(item.proof.link)}</a></p></div></section>
@@ -358,15 +283,16 @@ const work = page({
     'Marketplaces, mobile apps and AI products Aatika Khan has built for teams in the US, UK, Japan, Germany, Canada and India, with what each one involved.',
   graph: [{ '@type': 'CollectionPage', name: 'Work', url: `${SITE}/work/`, about: { '@id': PERSON } }, person, crumbs(['Work', '/work/'])],
   main: `
-<section class="hero">
+<section class="hero with">
   <div><h1>Products I’ve built</h1><p class="lead">Ten products, some alone and some with a team.</p></div>
+  ${scene('work')}
 </section>
 <section class="wrap"><div class="filters" role="group" aria-label="Filter products" hidden>${[['', 'All'], ['marketplace', 'Marketplaces'], ['payments', 'Payments'], ['ai', 'AI'], ['regulated', 'Pharma'], ['mobile', 'Mobile'], ['backend', 'Backend']].map(([tag, label]) => `<button type="button" data-tag="${tag}" aria-pressed="${tag === ''}">${label}</button>`).join('')}<span role="status"></span></div>
 ${products
     .map(
       (item) => `<article class="product" id="${id(item.name)}" data-tags="${item.tags}"><div><h2>${item.name}</h2><p>${item.place}</p></div><div class="measure"><p class="lead">${item.what}</p><p>${item.did}</p><p class="stackline">${item.stack}</p>${
         item.study || item.url
-          ? `<p class="links">${item.study ? `<a href="${item.study}">Read the case study</a>` : ''}${item.url ? `<a href="${item.url}">Visit ${item.name}${icon('out')}</a>` : ''}</p>`
+          ? `<p class="links">${item.study ? `<a href="${item.study}">Read the case study</a>` : ''}${item.url ? `<a href="${item.url}">Visit ${item.name}</a>` : ''}</p>`
           : ''
       }</div></article>`,
     )
@@ -380,30 +306,29 @@ const study = page({
   og: 'treasure-fox',
   title: 'Treasure Fox Case Study: AI Marketplace | Aatika Khan',
   description:
-    'How one engineer built and runs Treasure Fox, an AI marketplace for mid-century furniture: Flutter app, FastAPI backend, Stripe payouts, vector search and AWS.',
+    'Inside Treasure Fox, an AI marketplace for mid-century furniture: app, backend, payments, search and AI.',
   graph: [
-    { '@type': 'Article', headline: 'Treasure Fox: an AI marketplace run by one engineer', author: { '@id': PERSON }, url: `${SITE}/work/treasure-fox/`, image: `${SITE}/og/treasure-fox.png`, about: { '@type': 'Organization', name: 'Treasure Fox', url: 'https://treasurefox.ai/' } },
+    { '@type': 'Article', headline: 'Treasure Fox: an AI marketplace for mid-century furniture', author: { '@id': PERSON }, url: `${SITE}/work/treasure-fox/`, image: `${SITE}/og/treasure-fox.png`, about: { '@type': 'Organization', name: 'Treasure Fox', url: 'https://treasurefox.ai/' } },
     person,
     crumbs(['Work', '/work/'], ['Treasure Fox', '/work/treasure-fox/']),
   ],
   main: `
 <section class="hero with">
-  <div><p class="crumbs"><a href="/work/">All work</a></p><h1>Treasure Fox</h1><p class="lead">A live marketplace for mid-century furniture. I’m its only engineer.</p>
-  <div class="actions"><a class="btn" href="https://treasurefox.ai/">Visit Treasure Fox${icon('out')}</a></div></div>
-  ${demos.payments}
+  <div><p class="crumbs"><a href="/work/">All work</a></p><h1>Treasure Fox</h1><p class="lead">A live marketplace for mid-century furniture. I’m its founding engineer and head of engineering.</p>
+  <div class="actions"><a class="btn" href="https://treasurefox.ai/">Visit Treasure Fox</a></div></div>
+  ${scene('treasure-fox')}
 </section>
-<section class="section split"><h2>One engineer, every layer</h2><div class="stack measure">
-  <p class="lead">I’ve been the founding engineer since December 2024. I plan the system, build it, ship it and answer when something breaks.</p>
-  <p>It isn’t a solo product. James set the vision, Ryan Copeland led design, and Ali built the vision AI.</p></div></section>
+<section class="section split"><h2>Every layer</h2><div class="stack measure">
+  <p class="lead">Since December 2024 I’ve planned the system, built it, shipped it and answered when something breaks.</p>
+  <p>It’s a team effort. James set the vision, Ryan Copeland led design, and Ali built the vision AI.</p></div></section>
 <section class="section split"><h2>What I built</h2><div class="grid">
-  <div><h3>Payments and payouts</h3><p>Stripe holds the money until the buyer has had time to inspect the piece, then pays the seller once. Repeated webhooks, double payments, disputes and failed transfers all have a defined path. <a href="/blog/payments-escrow-and-delivery-design/">Payments design</a></p></div>
-  <div><h3>Photo scans backed by records</h3><p>Each reading is checked by vector search against records a person has verified. Scans are metered, and a failed one costs the user nothing. <a href="/blog/scans-listings-and-search-design/">Scan design</a></p></div>
-  <div><h3>Offers and messages</h3><p>Buyers negotiate in chat, and an accepted offer becomes a one-time price at checkout. Messages are encrypted at rest.</p></div>
-  <div><h3>Delivery for furniture</h3><p>Parcel, freight, white-glove and pickup, each with its own pricing, cancel rules and failure cases.</p></div>
-  <div><h3>Bulk upload for dealers</h3><p>A folder of photos or a spreadsheet becomes a set of drafts, scanned in the background and safe to cancel.</p></div>
-  <div><h3>A complex system, kept simple to run</h3><p>Payments, messaging, search and AI in one FastAPI system on AWS, with staging, automated deploys and a plan for each failure. <a href="/blog/designing-a-marketplace-as-one-engineer/">Architecture</a></p></div>
+  <div><h3>Payments and payouts</h3><p>Buyers see the piece before the seller is paid. <a href="/blog/payments-escrow-and-delivery-design/">How I think about payments</a></p></div>
+  <div><h3>Photo identification</h3><p>Photograph a piece and find out what it is. <a href="/blog/scans-listings-and-search-design/">How I think about scans</a></p></div>
+  <div><h3>Offers and messages</h3><p>Buyers and sellers agree a price in chat.</p></div>
+  <div><h3>Delivery for furniture</h3><p>Parcel, freight, white-glove or pickup.</p></div>
+  <div><h3>Bulk upload for dealers</h3><p>A whole shop’s stock, listed in one go.</p></div>
+  <div><h3>A complex system, kept simple to run</h3><p>Payments, messaging, search and AI, working as one. <a href="/blog/designing-a-marketplace/">How I keep it simple</a></p></div>
 </div></section>
-<section class="section"><h2>How it fits together</h2>${diagram}</section>
 ${nextUp('Next case study', 'PandaLogs', '/work/pandalogs/')}`,
 })
 
@@ -439,8 +364,8 @@ const panda = page({
   main: `
 <section class="hero with">
   <div><p class="crumbs"><a href="/work/">All work</a></p><h1>PandaLogs</h1><p class="lead">Pharma factories still run on paper logbooks. I built software that replaces them.</p>
-  <div class="actions"><a class="btn" href="https://pandalogs.com/">Visit PandaLogs${icon('out')}</a></div></div>
-  ${demos.logbook}
+  <div class="actions"><a class="btn" href="https://pandalogs.com/">Visit PandaLogs</a></div></div>
+  ${scene('pandalogs')}
 </section>
 <section class="section split"><h2>Why it’s hard</h2><div class="stack measure">
   <p class="lead">In pharma, a missing signature can hold up a whole batch.</p>
@@ -459,10 +384,12 @@ const blog = page({
   og: 'blog',
   title: 'Marketplace System Design Blog | Aatika Khan',
   description:
-    'System design notes from the only engineer on a live marketplace: architecture, Stripe payments and payouts, vector search, caching, failure modes and trade-offs.',
+    'Short notes on building marketplaces: keeping systems simple, payments people can trust, photo search and working closely with designers.',
   graph: [{ '@type': 'Blog', name: 'Aatika Khan’s blog', url: `${SITE}/blog/`, author: { '@id': PERSON } }, person, crumbs(['Blog', '/blog/'])],
   main: `
-<section class="hero"><div><h1>Notes from inside the build</h1><p class="lead">How a live marketplace really works.</p></div></section>
+<section class="hero with"><div><h1>Notes from inside the build</h1><p class="lead">How a live marketplace really works.</p></div>
+  ${scene('blog')}
+</section>
 <section class="section">${essayRows(writing)}</section>`,
 })
 
@@ -485,10 +412,11 @@ const essays = writing.map((essay) => {
     ],
     main: `
 <article class="article"><p class="crumbs"><a href="/blog/">All notes</a></p><h1>${esc(essay.title)}</h1><p class="dek">${esc(essay.dek)}</p><p class="meta">${when(essay)}${essay.kicker ? ` · ${esc(essay.kicker)}` : ''}</p>
+${hasScene(essay.slug) ? scene(essay.slug) : scene('blog')}
 <div class="prose">${essay.contents.length > 2 ? `<nav class="toc" aria-label="In this note"><b>In this note</b><ul>${essay.contents.map(([anchor, text]) => `<li><a href="#${anchor}">${text}</a></li>`).join('')}</ul></nav>` : ''}
 <div class="words">${essay.html.replace('<p>[[architecture]]</p>', () => diagram)}</div></div></article>
 ${more.length ? `<section class="section"><h2>Keep reading</h2>${essayRows(more)}</section>` : ''}`,
-    end: ending('Building something with the same problems?', ''),
+    end: ending('Building something with the same problems?'),
   })
 })
 
@@ -503,9 +431,10 @@ const resume = page({
     'Resume of Aatika Khan, founding engineer and head of engineering at Treasure Fox. Seven years across Flutter, FastAPI, AWS, Stripe and AI for global startups.',
   graph: [{ '@type': 'ProfilePage', url: `${SITE}/resume/`, mainEntity: { '@id': PERSON } }, person, crumbs(['Resume', '/resume/'])],
   main: `
-<section class="hero">
+<section class="hero with">
   <div><h1>Resume</h1><p class="lead">Head of engineering. Seven years, two marketplaces, six countries.</p>
-  <div class="actions"><a class="btn" href="${contact.resume}">${icon('download')}Download PDF</a></div></div>
+  <div class="actions"><a class="btn" href="${contact.resume}">Download PDF</a></div></div>
+  ${scene('resume')}
 </section>
 <section class="section"><h2>Experience</h2>${experiences
     .map(
@@ -534,11 +463,12 @@ const contactPage = page({
   graph: [{ '@type': 'ContactPage', url: `${SITE}/contact/`, mainEntity: { '@id': PERSON } }, person, crumbs(['Contact', '/contact/'])],
   end: '',
   main: `
-<section class="hero">
+<section class="hero with">
   <div><h1>Let’s talk</h1><p class="lead"><span id="local-time"></span>I’m in Bombay<span id="bombay-time"></span>. Pick any slot that suits your day.</p>
-  <div class="actions"><a class="btn" href="${contact.call}">${icon('call')}Book a 30 minute call</a><a href="mailto:${contact.email}">${icon('mail')}${contact.email}</a></div></div>
+  <div class="actions"><a class="btn" href="${contact.call}">Book a 30 minute call</a><a href="mailto:${contact.email}">${contact.email}</a></div></div>
+  ${scene('contact')}
 </section>
-<section class="section split"><h2>Elsewhere</h2><ul class="places"><li><span>${icon('linkedin')}LinkedIn</span><a href="${contact.linkedin}">aatikakhan</a></li><li><span>${icon('github')}GitHub</span><a href="${contact.github}">aatikakhan</a></li><li><span>${icon('x')}X</span><a href="${contact.twitter}">_aatikakhan_</a></li></ul></section>`,
+<section class="section hang"><h2 class="spoken">Elsewhere</h2><ul><li><a href="${contact.linkedin}" rel="me">${icon('linkedin')}LinkedIn</a></li><li><a href="${contact.github}" rel="me">${icon('github')}GitHub</a></li><li><a href="${contact.twitter}" rel="me" aria-label="X">${icon('x')}</a></li></ul></section>`,
 })
 
 const missing = page({
@@ -549,10 +479,12 @@ const missing = page({
   title: 'Page not found | Aatika Khan',
   description: 'This page doesn’t exist.',
   end: '',
-  main: `<section class="hero"><div><h1>This page isn’t here</h1><p class="lead">The link may be old. Everything on the site is one step from the home page.</p><div class="actions"><a class="btn" href="/">Go to the home page</a><a href="/services/">See services</a></div></div></section>`,
+  main: `<section class="hero with"><div><h1>This page isn’t here</h1><p class="lead">The link may be old. Everything on the site is one step from the home page.</p><div class="actions"><a class="btn" href="/">Go to the home page</a><a href="/#services">See services</a></div></div>
+  ${scene('missing')}
+</section>`,
 })
 
-export const pages = [home, servicesIndex, ...servicePages, work, study, panda, blog, ...essays, resume, contactPage, missing]
+export const pages = [home, ...servicePages, work, study, panda, blog, ...essays, resume, contactPage, missing]
 
 // For feed readers.
 export const feed = `<?xml version="1.0" encoding="UTF-8"?>

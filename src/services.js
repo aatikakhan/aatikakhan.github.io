@@ -2,9 +2,7 @@
 export const services = [
   {
     slug: 'fractional-cto',
-    group: 'Lead',
     name: 'Fractional CTO',
-    short: 'Technical direction, and someone accountable for it.',
     title: 'Fractional CTO for Startups Worldwide | Aatika Khan',
     description:
       'Fractional CTO for startups with complex products. Architecture, roadmap, hiring and delivery from the head of engineering of a live AI marketplace. Worldwide.',
@@ -19,7 +17,7 @@ export const services = [
     proof: {
       heading: 'How I make decisions',
       text: 'I publish my reasoning, trade-offs included.',
-      href: '/blog/designing-a-marketplace-as-one-engineer/',
+      href: '/blog/designing-a-marketplace/',
       link: 'Read how I designed it',
     },
     faq: [
@@ -30,9 +28,7 @@ export const services = [
   },
   {
     slug: 'head-of-engineering',
-    group: 'Lead',
     name: 'Head of engineering',
-    short: 'I run the team, the standards and the delivery.',
     title: 'Head of Engineering for Startups | Aatika Khan',
     description:
       'Part-time or interim head of engineering for startups. Team structure, hiring, code standards, architecture and delivery for complex products. Remote, worldwide.',
@@ -58,10 +54,7 @@ export const services = [
   },
   {
     slug: 'product-development',
-    label: 'Idea to launch',
-    group: 'Build',
     name: 'Product development',
-    short: 'Bring an idea. I’ll plan it, build it and launch it.',
     title: 'Product Engineering Consultant for Startups | Aatika Khan',
     description:
       'A product engineering consultant who builds the whole product: mobile app, backend, payments, AI and servers. MVP to production for startups worldwide.',
@@ -75,12 +68,12 @@ export const services = [
     ],
     proof: {
       heading: 'Proven at Treasure Fox',
-      text: 'App, backend, payments and servers, built from nothing by one engineer.',
+      text: 'App, backend, payments and servers, built from nothing.',
       href: '/work/treasure-fox/',
       link: 'Read the Treasure Fox case study',
     },
     faq: [
-      ['Can one engineer really build a whole product?', 'For a first version and often well past it, yes. Treasure Fox runs on a backend I built and deploy alone. One person means no handoffs between app, backend and servers. When the work outgrows one person, I’ll tell you, and I can help you hire.'],
+      ['Can one person really build a whole product?', 'For a first version and often well past it, yes. One person means no handoffs between app, backend and servers. When the work outgrows one person, I’ll tell you, and I can help you hire.'],
       ['I only have an idea. Is that enough?', 'Yes. Tell me who it’s for and what should get easier for them. I’ll turn that into a scope, screens, an architecture and a first release, and say so early if a part isn’t worth building.'],
       ['Can you take over a product somebody else started?', 'Yes. I’ve refactored a live delivery app and migrated a React Native app to Flutter. I start by reading the code and telling you what’s worth keeping.'],
       ['Do you design the product too?', 'I shape flows and redesign UX as part of the build, and I work closely with designers when you have one. If you need a full brand or visual identity, bring a designer and I’ll build with them.'],
@@ -88,9 +81,7 @@ export const services = [
   },
   {
     slug: 'go-to-market',
-    group: 'Launch',
     name: 'Go-to-market',
-    short: 'Positioning, pricing, launch and the first customers.',
     title: 'Go-to-Market Consultant for Startups | Aatika Khan',
     description:
       'Go-to-market consulting for startups from a fractional CTO: positioning, pricing, launch plans, SEO, onboarding and analytics, built into the product itself.',
@@ -118,10 +109,7 @@ export const services = [
   },
   {
     slug: 'marketplace-development',
-    label: 'Marketplaces',
-    group: 'Build',
     name: 'Marketplace development',
-    short: 'Listings, offers, checkout, delivery and seller payouts.',
     title: 'Marketplace App Developer: Build a Marketplace | Aatika Khan',
     description:
       'Marketplace app development by an engineer who has built two in production. Listings, offers, chat, Stripe Connect payouts, shipping, reviews and search.',
@@ -141,15 +129,12 @@ export const services = [
     faq: [
       ['Should I use a marketplace template or build my own?', 'Use a template if you’re testing whether anyone wants it and your rules are ordinary. Build when the rules are the product: unusual delivery, negotiation, verification or fees. I’ll tell you honestly if a template is enough.'],
       ['How do you stop two people buying the same item?', 'The server checks for a paid order before checkout and again when the payment lands. The first paid order wins, and the second is refunded in full automatically.'],
-      ['Can you add AI to a marketplace?', 'Yes. Treasure Fox has photo identification backed by verified records and an assistant that answers questions about style and listings.'],
+      ['Can you add AI to a marketplace?', 'Yes. Treasure Fox has photo identification and an assistant that answers questions about style and listings.'],
     ],
   },
   {
     slug: 'stripe-payments',
-    label: 'Payments',
-    group: 'Build',
     name: 'Stripe & payments',
-    short: 'Checkout, subscriptions, Connect and payouts that add up.',
     title: 'Stripe Consultant: Connect & Payouts | Aatika Khan',
     description:
       'Stripe consultant and developer for Connect, marketplace payouts, subscriptions, webhooks and refunds. Payment systems built so every charge happens exactly once.',
@@ -174,10 +159,7 @@ export const services = [
   },
   {
     slug: 'flutter-app-development',
-    label: 'Apps',
-    group: 'Build',
     name: 'Flutter apps',
-    short: 'One codebase for iOS and Android, with the backend to match.',
     title: 'Flutter Consultant for iOS & Android | Aatika Khan',
     description:
       'Senior Flutter consultant and developer building iOS and Android apps for startups in the US, UK, Germany, Japan, Canada and India. Backend and release included.',
@@ -202,10 +184,7 @@ export const services = [
   },
   {
     slug: 'ai-product-development',
-    label: 'Custom LLMs',
-    group: 'AI',
     name: 'AI & custom LLMs',
-    short: 'RAG, custom LLMs, vision and agents that check their answers.',
     title: 'AI Consultant: Custom LLMs & RAG | Aatika Khan',
     description:
       'AI consultant and engineer for custom LLM products: RAG, fine-tuning, chatbots, document extraction, vision and vector search, with checks and cost limits.',
@@ -223,7 +202,7 @@ export const services = [
       heading: 'Already in production',
       text: 'Photo scans and a shopping assistant at Treasure Fox.',
       href: '/blog/scans-listings-and-search-design/',
-      link: 'Read how a scan checks itself',
+      link: 'How I think about AI and trust',
     },
     faq: [
       ['Do I need a custom LLM, or is RAG enough?', 'Start with RAG if the problem is knowledge: facts that change or live in your documents. Fine-tune if the problem is behaviour: a fixed format, a tone or a narrow task done thousands of times. Training a model from nothing is rarely worth it.'],
@@ -235,9 +214,7 @@ export const services = [
   },
   {
     slug: 'chatbot-development',
-    group: 'AI',
     name: 'Chatbots',
-    short: 'Assistants that answer from your data and admit what they don’t know.',
     title: 'AI Chatbot Developer: RAG Chatbots | Aatika Khan',
     description:
       'AI chatbot development with RAG. Support, sales and internal assistants that answer from your own documents, cite sources and hand over to people when needed.',
@@ -263,10 +240,7 @@ export const services = [
   },
   {
     slug: 'business-software',
-    label: 'Regulated software',
-    group: 'Build',
     name: 'Business & regulated software',
-    short: 'Paper and spreadsheets turned into a system people trust.',
     title: 'Custom Business Software & Compliance | Aatika Khan',
     description:
       'Custom business software for regulated and paper-heavy work: digital logbooks, document extraction, approvals, e-signatures, audit trails, roles and permissions.',
@@ -292,9 +266,7 @@ export const services = [
   },
   {
     slug: 'backend-cloud-development',
-    group: 'Build',
     name: 'Backend & cloud',
-    short: 'Complex systems that stay simple to run.',
     title: 'Backend Consultant: FastAPI & AWS | Aatika Khan',
     description:
       'Backend consultant and developer for FastAPI, PostgreSQL, Redis and AWS. APIs, background jobs, caching and automated deploys, built to be easy to run and debug.',
@@ -308,7 +280,7 @@ export const services = [
     proof: {
       heading: 'A complex system, explained',
       text: 'What fails, how it recovers, and why it’s built that way.',
-      href: '/blog/designing-a-marketplace-as-one-engineer/',
+      href: '/blog/designing-a-marketplace/',
       link: 'Read the architecture',
     },
     faq: [
@@ -319,10 +291,7 @@ export const services = [
   },
   {
     slug: 'technical-consulting',
-    label: 'Second opinion',
-    group: 'Lead',
     name: 'Technical consulting',
-    short: 'A second opinion before you spend the money.',
     title: 'Technical Consultant for Startups & Founders | Aatika Khan',
     description:
       'Technical consulting for founders: architecture reviews, product scoping, code audits and build-or-buy advice from a fractional CTO. Remote, worldwide.',
@@ -334,10 +303,10 @@ export const services = [
       ['Build, buy or skip', 'Straight advice on platforms, templates, vendors and AI, including when you don’t need any of them.'],
     ],
     proof: {
-      heading: 'I review my own work in public',
-      text: 'Every limit, and what would make me change it.',
-      href: '/blog/scans-listings-and-search-design/',
-      link: 'See an example',
+      heading: 'How I decide',
+      text: 'Why I start simple, and what would change my mind.',
+      href: '/blog/designing-a-marketplace/',
+      link: 'Read the note',
     },
     faq: [
       ['Will you try to sell me a build?', 'No. If the answer is to do nothing or use an existing tool, that’s what I’ll say.'],
