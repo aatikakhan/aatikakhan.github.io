@@ -83,15 +83,14 @@
       if (!entry.isIntersecting) return
       seen.disconnect()
       line.classList.add('on')
-      for (const [index, phrase] of phrases.entries()) {
+      for (const phrase of phrases) {
         phrase.classList.add('on')
-        // It starts slowly enough to catch, then picks up.
-        await pause(1150 - Math.min(index, 6) * 55)
+        await pause(1550)
         phrase.classList.replace('on', 'off')
-        await pause(130)
+        await pause(380)
       }
       line.classList.replace('on', 'off')
-      await pause(200)
+      await pause(450)
       four.classList.add('on')
     }, { threshold: 0.6 })
     seen.observe(line)
@@ -120,7 +119,7 @@
         person.classList.add('on')
         sound.click(0.5)
         // The next person waits until this one has nearly finished.
-        await new Promise((done) => setTimeout(done, 500 + counts[index] * 75))
+        await new Promise((done) => setTimeout(done, 700 + counts[index] * 95))
       }
     }, { threshold: 0.3 })
     seen.observe(said)

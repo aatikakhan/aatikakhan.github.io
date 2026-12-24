@@ -164,9 +164,9 @@
       ahead.href = target.word.href
       if (target.word.origin === location.origin) document.head.append(ahead)
       stage.classList.add('flying')
-      window.sound.swipe(0.42, 1.3)
-      flight = { target, from: { ...at }, age: 0, takes: 0.24 + Math.min(0.3, Math.hypot(target.x - at.x, target.y - at.y) / 2200) }
-      hum = 9
+      flight = { target, from: { ...at }, age: 0, takes: 0.5 + Math.min(0.45, Math.hypot(target.x - at.x, target.y - at.y) / 1700) }
+      window.sound.swipe(flight.takes, 1.3)
+      hum = 7
       wake()
     }
     const settle = () => {
@@ -205,15 +205,15 @@
       setTimeout(() => {
         ball.classList.remove('squash')
         mode = 'rest'
-        drag = 17
-        hum = 16
+        drag = 13
+        hum = 11
         speed.x = speed.y = 0
         wake()
-      }, 70)
+      }, 110)
       const hit = word.getBoundingClientRect()
-      if (here(word)) return setTimeout(() => open(word), 420)
-      setTimeout(() => window.finale.run({ x: hit.left + hit.width / 2, y: hit.top + hit.height / 2 }, () => open(word)), 160)
-      setTimeout(() => window.sound.swipe(0.9, 1.5), 200)
+      if (here(word)) return setTimeout(() => open(word), 700)
+      setTimeout(() => window.finale.run({ x: hit.left + hit.width / 2, y: hit.top + hit.height / 2 }, () => open(word)), 260)
+      setTimeout(() => window.sound.swipe(1.3, 1.5), 300)
     }
     const move = (seconds) => {
       clock += seconds
@@ -222,21 +222,21 @@
       hum *= Math.exp(-5 * seconds)
       if (mode === 'fly') {
         flight.age = Math.min(1, flight.age + seconds / flight.takes)
-        const t = flight.age ** 1.9
+        const t = 1 - Math.cos((flight.age * Math.PI) / 2)
         const { from, target } = flight
-        spin += 1500 * seconds
+        spin += 620 * seconds
         at.x = (1 - t) ** 2 * from.x + t * t * target.x
         at.y = (1 - t) ** 2 * from.y + t * t * target.y
         if (flight.age === 1) land(target)
       } else if (mode === 'show') {
         lesson.left -= seconds
-        at.x += (lesson.x - at.x) * 7 * seconds
-        at.y += (lesson.y - at.y) * 7 * seconds
-        if (lesson.left < 1 && aim !== lesson.target) point(lesson.target)
-        if (lesson.left < 0) { point(null); mode = 'rest'; hum = 9 }
+        at.x += (lesson.x - at.x) * 3.2 * seconds
+        at.y += (lesson.y - at.y) * 3.2 * seconds
+        if (lesson.left < 1.7 && aim !== lesson.target) point(lesson.target)
+        if (lesson.left < 0) { point(null); mode = 'rest'; hum = 6 }
       } else if (mode === 'rest') {
         for (const axis of ['x', 'y']) {
-          speed[axis] += (((axis === 'y' ? sag : 0) - at[axis]) * 230 - speed[axis] * drag) * seconds
+          speed[axis] += (((axis === 'y' ? sag : 0) - at[axis]) * 120 - speed[axis] * drag) * seconds
           at[axis] += speed[axis] * seconds
         }
       }
@@ -319,7 +319,7 @@
       ride.replaceChildren(...['Strike', 'the', 'bomb'].map((part, index) => {
         const piece = document.createElementNS(SVG, 'tspan')
         piece.textContent = index < 2 ? `${part} ` : part
-        piece.style.animationDelay = `${index * 160}ms`
+        piece.style.animationDelay = `${index * 260}ms`
         return piece
       }))
       stage.classList.add('telling')
@@ -331,7 +331,7 @@
     const demonstrate = (target) => {
       const angle = ((targets.indexOf(target) / (targets.length - 1)) * 2 - 1) * 0.96
       const pull = size.reach * 0.8
-      lesson = { x: -Math.sin(angle) * pull, y: Math.cos(angle) * pull, left: 1.5, target }
+      lesson = { x: -Math.sin(angle) * pull, y: Math.cos(angle) * pull, left: 2.7, target }
       mode = 'show'
       stage.classList.add('flying')
       wake()

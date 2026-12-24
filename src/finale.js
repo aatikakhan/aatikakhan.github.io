@@ -13,6 +13,8 @@ window.finale = (() => {
     document.body.append(box)
     return box
   }
+  // How fast every ending plays. 1 is a sharp bang; lower is slower and softer.
+  const PACE = 0.8
   // A canvas over the page. draw(context, seconds, step) runs every frame.
   const canvas = (draw) => {
     const box = sheet()
@@ -27,7 +29,7 @@ window.finale = (() => {
       if (!box.isConnected) return
       pen.setTransform(scale, 0, 0, scale, 0, 0)
       pen.clearRect(0, 0, innerWidth, innerHeight)
-      draw(pen, Math.max(0, time - start) / 1000, Math.min(0.033, Math.max(0, time - last) / 1000))
+      draw(pen, (Math.max(0, time - start) / 1000) * PACE, Math.min(0.033, Math.max(0, time - last) / 1000) * PACE)
       last = time
       requestAnimationFrame(frame)
     }
@@ -95,6 +97,14 @@ window.finale = (() => {
     const copy = document.createElement('div')
     for (const part of visible()) {
       const twin = part.cloneNode(true)
+      // Rows off the screen keep their size but not their contents: every piece carries a copy, so less is faster.
+      const rows = twin.querySelectorAll('li')
+      part.querySelectorAll('li').forEach((row, index) => {
+        const { top, bottom, height } = row.getBoundingClientRect()
+        if (top < innerHeight && bottom > 0) return
+        rows[index].replaceChildren()
+        rows[index].style.height = `${height}px`
+      })
       const spot = part.getBoundingClientRect()
       twin.style.cssText = `position:absolute;left:${spot.left}px;width:${spot.width}px;top:${spot.top}px;margin:0`
       copy.append(twin)
@@ -104,9 +114,9 @@ window.finale = (() => {
     canvas((pen, time) => rings(pen, hit, time - 0.3, coats, 0.2, 1.1))
     const box = sheet()
     const small = innerWidth < 700
-    const spokes = small ? 10 : 16
+    const spokes = small ? 9 : 12
     const reach = Math.hypot(Math.max(hit.x, innerWidth - hit.x), innerHeight)
-    const circles = small ? [0, 0.16, 0.42, 1.25] : [0, 0.1, 0.26, 0.52, 1.25]
+    const circles = small ? [0, 0.16, 0.42, 1.25] : [0, 0.13, 0.42, 1.25]
     // The cracks: spokes from the hit, crossed by uneven rings.
     const corners = Array.from({ length: spokes }, (_, spoke) => circles.map((circle, ring) => {
       const way = (Math.PI * 2 * (spoke + any(-0.26, 0.26))) / spokes
@@ -204,19 +214,18 @@ window.finale = (() => {
     for (const { text, spot, look } of words) {
       const item = document.createElement('span')
       item.textContent = text
-      item.style.cssText = `position:absolute;left:${spot.left}px;top:${spot.top}px;white-space:nowrap;font:${look.fontWeight} ${look.fontSize}/${spot.height}px ${look.fontFamily};letter-spacing:${look.letterSpacing};color:${look.color}`
+      item.style.cssText = `position:absolute;left:${spot.left}px;top:${spot.top}px;white-space:nowrap;font:${look.fontWeight} ${look.fontSize}/${spot.height}px ${look.fontFamily};letter-spacing:${look.letterSpacing};color:${pick(colours.slice(0, 5))};will-change:transform`
       box.append(item)
       const x = spot.left + spot.width / 2 - hit.x
       const y = spot.top + spot.height / 2 - hit.y
       const away = Math.hypot(x, y) || 1
       const push = Math.max(innerWidth, innerHeight) * any(0.16, 0.42)
-      const colour = pick(colours.slice(0, 5))
       const lean = any(-1, 1)
       // Thrown out, slowing as if the air thickened, then gone.
       item.animate([
-        { transform: 'none', color: look.color, easing: 'cubic-bezier(.05,.75,.2,1)' },
-        { transform: `translate(${(x / away) * push}px,${(y / away) * push * 0.7}px) rotate(${lean * 50}deg) scale(${any(1, 1.5)})`, color: colour, offset: 0.62, easing: 'cubic-bezier(.6,0,.9,.5)' },
-        { transform: `translate(${(x / away) * push * 6}px,${(y / away) * push * 5}px) rotate(${lean * 150}deg) scale(1.6)`, color: colour },
+        { transform: 'none', easing: 'cubic-bezier(.05,.75,.2,1)' },
+        { transform: `translate(${(x / away) * push}px,${(y / away) * push * 0.7}px) rotate(${lean * 50}deg) scale(${any(1, 1.5)})`, offset: 0.62, easing: 'cubic-bezier(.6,0,.9,.5)' },
+        { transform: `translate(${(x / away) * push * 6}px,${(y / away) * push * 5}px) rotate(${lean * 150}deg) scale(1.6)` },
       ], { duration: 1900, delay: away * 0.22, fill: 'both' })
     }
     document.body.classList.add('emptied')
@@ -309,7 +318,9 @@ window.finale = (() => {
       done()
     }
     jolt()
-    const timer = setTimeout(finish, endings[name ?? names[turn]](hit))
+    const timer = setTimeout(finish, endings[name ?? names[turn]](hit) / PACE)
+    const moving = [...whole(), ...document.querySelectorAll('.finale')].flatMap((part) => part.getAnimations({ subtree: true }))
+    for (const move of moving) if (move.constructor === Animation) move.playbackRate = PACE
     setTimeout(() => { if (!over) for (const kind of ['pointerdown', 'keydown']) addEventListener(kind, finish, true) }, 250)
   }
   return { run, clear }
