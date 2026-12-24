@@ -22,6 +22,9 @@ This makes `posts/title-of-the-post.md`, marked as a draft. The file name become
 ---
 title: Title of the post
 summary: One or two sentences for the blog list and for Google. Aim for 70 to 160 characters.
+search: Optional. The title Google shows, in the words people search for.
+about: Optional. The description Google shows.
+updated: Optional. 2026-12-25, when you change a post.
 date: 2027-01-14
 draft: true
 ---

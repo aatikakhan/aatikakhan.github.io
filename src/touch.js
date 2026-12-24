@@ -85,12 +85,12 @@
       line.classList.add('on')
       for (const phrase of phrases) {
         phrase.classList.add('on')
-        await pause(1550)
+        await pause(2500)
         phrase.classList.replace('on', 'off')
-        await pause(380)
+        await pause(600)
       }
       line.classList.replace('on', 'off')
-      await pause(450)
+      await pause(700)
       four.classList.add('on')
     }, { threshold: 0.6 })
     seen.observe(line)
@@ -119,7 +119,7 @@
         person.classList.add('on')
         sound.click(0.5)
         // The next person waits until this one has nearly finished.
-        await new Promise((done) => setTimeout(done, 700 + counts[index] * 95))
+        await new Promise((done) => setTimeout(done, 900 + counts[index] * 150))
       }
     }, { threshold: 0.3 })
     seen.observe(said)

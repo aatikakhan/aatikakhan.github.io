@@ -2,6 +2,9 @@
 title: Payments, escrow, and delivery
 summary: What to settle before a marketplace takes its first payment, especially when every piece is one of a kind.
 date: 2026-10
+updated: 2026-12-25
+search: Marketplace payments, escrow and payouts
+about: Marketplace payments, explained: trusting the payment provider, holding money for a reason, two buyers for one piece, and delivery. What to settle before launch.
 series: System design 2 of 3
 ---
 

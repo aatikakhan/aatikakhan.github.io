@@ -105,11 +105,12 @@ const ending = (heading = 'Tell me what you’re building.') => `
   <div class="actions"><a class="btn" href="${contact.call}">Book a call</a><a href="mailto:${contact.email}">${contact.email}</a></div>
 </section>`
 
-const page = ({ path, key, title, description, main, graph = [], og, article = false, noindex = false, end = ending() }) => ({
+const page = ({ path, key, title, description, main, graph = [], og, article = false, noindex = false, updated, end = ending() }) => ({
   path,
   title,
   description,
   noindex,
+  updated,
   og,
   key,
   html: ({ css, jsName, playName, touchName }) => `<!doctype html>
@@ -194,19 +195,13 @@ const featured = [
   ['easeyourlife', 'Easeyourlife', 'Deliveries, 22% more of them on time', 'Mobile, India', ['Live location', 'Task tracking', 'Clear payments'], '/work/#easeyourlife'],
 ]
 
-// Every service, as one sentence.
+// The strongest services, as one sentence. The rest are linked from the service pages, case studies and notes.
 const can = [
   ['lead your team', 'head-of-engineering'],
   ['be your CTO', 'fractional-cto'],
-  ['check your plans', 'technical-consulting'],
-  ['launch your idea', 'product-development'],
   ['build your marketplace', 'marketplace-development'],
-  ['set up your payments', 'stripe-payments'],
-  ['ship your apps', 'flutter-app-development'],
-  ['steady your backend', 'backend-cloud-development'],
   ['take pharma off paper', 'business-software'],
   ['build your custom LLM', 'ai-product-development'],
-  ['train your chatbot', 'chatbot-development'],
   ['sort out your revenue model', 'go-to-market'],
 ]
 
@@ -217,6 +212,28 @@ const said = [
   ['Conscientious and a pleasure to work with.', 'Timothy Kolke', 'Product design leader'],
   ['Aatika is outstanding, working with her is just job get done', 'Suleman Ali', 'AI/ML engineer'],
 ]
+
+// Services that are often needed together, or that a piece of work shows. Each reads as one plain line of links.
+const related = {
+  'fractional-cto': ['head-of-engineering', 'technical-consulting', 'go-to-market'],
+  'head-of-engineering': ['fractional-cto', 'product-development', 'backend-cloud-development'],
+  'product-development': ['flutter-app-development', 'backend-cloud-development', 'go-to-market'],
+  'go-to-market': ['fractional-cto', 'product-development', 'stripe-payments'],
+  'marketplace-development': ['stripe-payments', 'flutter-app-development', 'ai-product-development'],
+  'stripe-payments': ['marketplace-development', 'backend-cloud-development', 'product-development'],
+  'flutter-app-development': ['product-development', 'marketplace-development', 'backend-cloud-development'],
+  'ai-product-development': ['chatbot-development', 'business-software', 'technical-consulting'],
+  'chatbot-development': ['ai-product-development', 'business-software', 'go-to-market'],
+  'business-software': ['ai-product-development', 'head-of-engineering', 'chatbot-development'],
+  'backend-cloud-development': ['stripe-payments', 'technical-consulting', 'head-of-engineering'],
+  'technical-consulting': ['fractional-cto', 'ai-product-development', 'marketplace-development'],
+  'designing-a-marketplace': ['marketplace-development', 'fractional-cto', 'head-of-engineering'],
+  'payments-escrow-and-delivery-design': ['stripe-payments', 'marketplace-development'],
+  'scans-listings-and-search-design': ['ai-product-development', 'marketplace-development'],
+  'treasure-fox': ['marketplace-development', 'stripe-payments', 'ai-product-development', 'flutter-app-development'],
+}
+const goesWith = (slug, heading) =>
+  `<section class="section split"><h2>${heading}</h2><p class="links">${related[slug].map((other) => `<a href="/services/${other}/">${esc(services.find((item) => item.slug === other).name)}</a>`).join('')}</p></section>`
 
 const home = page({
   path: '/',
@@ -246,8 +263,7 @@ const home = page({
 </section>`,
 })
 
-const servicePages = services.map((item, index) => {
-  const after = services[(index + 1) % services.length]
+const servicePages = services.map((item) => {
   const path = `/services/${item.slug}/`
   return page({
     path,
@@ -270,7 +286,7 @@ const servicePages = services.map((item, index) => {
 <section class="section split"><h2>What you get</h2>${grid(item.gets.map(([title, body]) => [title, esc(body)]))}</section>
 <section class="section split"><h2>${esc(item.proof.heading)}</h2><div class="stack"><p class="lead">${esc(item.proof.text)}</p><p><a href="${item.proof.href}">${esc(item.proof.link)}</a></p></div></section>
 <section class="section split"><h2>Questions</h2>${folds(item.faq)}</section>
-${nextUp('Next service', after.name, `/services/${after.slug}/`)}`,
+${goesWith(item.slug, 'Often goes with')}`,
   })
 })
 
@@ -306,7 +322,7 @@ const study = page({
   og: 'treasure-fox',
   title: 'Treasure Fox Case Study: AI Marketplace | Aatika Khan',
   description:
-    'Inside Treasure Fox, an AI marketplace for mid-century furniture: app, backend, payments, search and AI.',
+    'Treasure Fox case study: an AI marketplace for mid-century furniture. iOS and Android apps, payments and payouts, photo identification, offers and delivery.',
   graph: [
     { '@type': 'Article', headline: 'Treasure Fox: an AI marketplace for mid-century furniture', author: { '@id': PERSON }, url: `${SITE}/work/treasure-fox/`, image: `${SITE}/og/treasure-fox.png`, about: { '@type': 'Organization', name: 'Treasure Fox', url: 'https://treasurefox.ai/' } },
     person,
@@ -329,6 +345,7 @@ const study = page({
   <div><h3>Bulk upload for dealers</h3><p>A whole shop’s stock, listed in one go.</p></div>
   <div><h3>A complex system, kept simple to run</h3><p>Payments, messaging, search and AI, working as one. <a href="/blog/designing-a-marketplace/">How I keep it simple</a></p></div>
 </div></section>
+${goesWith('treasure-fox', 'Need something like it?')}
 ${nextUp('Next case study', 'PandaLogs', '/work/pandalogs/')}`,
 })
 
@@ -395,7 +412,6 @@ const blog = page({
 
 const essays = writing.map((essay) => {
   const path = `/blog/${essay.slug}/`
-  const description = essay.dek.length > 160 ? `${essay.dek.slice(0, 157).replace(/[\s,.:]+\S*$/, '')}…` : essay.dek
   const more = writing.filter((other) => other !== essay).slice(0, 3)
   return page({
     path,
@@ -403,10 +419,11 @@ const essays = writing.map((essay) => {
     og: essay.og,
     article: true,
     noindex: essay.draft,
-    title: essay.title.length > 50 ? essay.title : `${essay.title} | Aatika Khan`,
-    description,
+    title: essay.search.length > 50 ? essay.search : `${essay.search} | Aatika Khan`,
+    description: essay.about,
+    updated: essay.updated,
     graph: [
-      { '@type': 'BlogPosting', headline: essay.title, description: essay.dek, datePublished: essay.published, author: { '@id': PERSON }, image: `${SITE}/og/${essay.og}.png`, mainEntityOfPage: SITE + path },
+      { '@type': 'BlogPosting', headline: essay.title, description: essay.dek, datePublished: essay.published, dateModified: essay.updated, author: { '@id': PERSON }, image: `${SITE}/og/${essay.og}.png`, mainEntityOfPage: SITE + path },
       person,
       crumbs(['Blog', '/blog/'], [essay.title, path]),
     ],
@@ -415,6 +432,7 @@ const essays = writing.map((essay) => {
 ${hasScene(essay.slug) ? scene(essay.slug) : scene('blog')}
 <div class="prose">${essay.contents.length > 2 ? `<nav class="toc" aria-label="In this note"><b>In this note</b><ul>${essay.contents.map(([anchor, text]) => `<li><a href="#${anchor}">${text}</a></li>`).join('')}</ul></nav>` : ''}
 <div class="words">${essay.html.replace('<p>[[architecture]]</p>', () => diagram)}</div></div></article>
+${related[essay.slug] ? goesWith(essay.slug, 'Work like this') : ''}
 ${more.length ? `<section class="section"><h2>Keep reading</h2>${essayRows(more)}</section>` : ''}`,
     end: ending('Building something with the same problems?'),
   })

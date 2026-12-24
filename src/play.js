@@ -319,7 +319,7 @@
       ride.replaceChildren(...['Strike', 'the', 'bomb'].map((part, index) => {
         const piece = document.createElementNS(SVG, 'tspan')
         piece.textContent = index < 2 ? `${part} ` : part
-        piece.style.animationDelay = `${index * 260}ms`
+        piece.style.animationDelay = `${index * 420}ms`
         return piece
       }))
       stage.classList.add('telling')

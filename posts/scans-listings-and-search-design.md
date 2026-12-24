@@ -2,6 +2,9 @@
 title: Scans, listings, and search
 summary: How I think about photo recognition, listings and search when a wrong answer costs trust.
 date: 2026-10
+updated: 2026-12-25
+search: Photo recognition and marketplace search
+about: How to design photo recognition, listings and search for a marketplace, where a wrong answer costs trust. Notes from a head of engineering.
 series: System design 3 of 3
 ---
 

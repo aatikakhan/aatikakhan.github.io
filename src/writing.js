@@ -59,6 +59,10 @@ const readPost = (file) => {
     title: details.title,
     dek: details.summary,
     published: details.date,
+    updated: details.updated ?? details.date,
+    // What Google shows, when it should differ from what the page says.
+    search: details.search ?? details.title,
+    about: details.about ?? details.summary,
     date: `${day[3] ? `${Number(day[3])} ` : ''}${months[day[2] - 1]} ${day[1]}`,
     kicker: details.series ?? '',
     draft: /^(true|yes)$/i.test(details.draft ?? ''),

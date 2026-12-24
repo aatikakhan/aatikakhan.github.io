@@ -144,7 +144,7 @@ summary::-webkit-details-marker{display:none}
 
 .product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.75rem clamp(2rem,6vw,6rem);padding:2.5rem 0;border-top:var(--rule)}
 .product p+p{margin-top:.75rem}
-.product .links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
 
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.5rem clamp(2rem,5vw,5rem);padding:2rem 0;border-top:var(--rule)}
 .job ul{padding-left:1.1em;margin-top:.75rem}
@@ -207,9 +207,9 @@ th{font-weight:550}
 .stack{display:grid;align-items:first baseline}
 /* Each phrase appears from left to right behind a soft edge, then fades. Nothing moves up or down, so they all keep to one line. */
 .turns a{padding:.1em 0;margin:-.1em 0;opacity:0;-webkit-mask:linear-gradient(90deg,#000 34%,transparent 66%) 100% 0/300% 100% no-repeat;mask:linear-gradient(90deg,#000 34%,transparent 66%) 100% 0/300% 100% no-repeat;pointer-events:none}
-.turns a:is(.on,.off,:focus-visible),.four.on a{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.1s cubic-bezier(.4,.1,.3,1),mask-position 1.1s cubic-bezier(.4,.1,.3,1),opacity .5s ease-in-out}
+.turns a:is(.on,.off,:focus-visible),.four.on a{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.8s cubic-bezier(.4,.1,.3,1),mask-position 1.8s cubic-bezier(.4,.1,.3,1),opacity .8s ease-in-out}
 .turns a:is(.on,:focus-visible),.four.on a{opacity:1;pointer-events:auto}
-.four{display:flex;gap:.55em}.four a:nth-child(2){transition-delay:.45s}.four a:nth-child(3){transition-delay:.9s}.four a:nth-child(4){transition-delay:1.35s}
+.four{display:flex;gap:.55em}.four a:nth-child(2){transition-delay:.7s}.four a:nth-child(3){transition-delay:1.4s}.four a:nth-child(4){transition-delay:2.1s}
 .offers:has(.stack a:focus-visible) .four{opacity:0}
 @media (min-width:761px){.offers p{font-size:clamp(2rem,4.6vw,3.6rem)}.turns>p:first-of-type{display:flex;align-items:first baseline;gap:.26em}.stack{flex:1}.four{gap:1em}}
 .sound .i{margin:0;width:1.25rem;height:1.25rem}.sound[aria-pressed=false] .waves,.sound[aria-pressed=true] .cross{display:none}
@@ -396,7 +396,7 @@ body:has(.thread.live){padding-bottom:6.5rem}
 .said footer b{margin-right:.4em;font-weight:550;color:var(--blue)}.said li:nth-child(even) b{color:var(--copper)}
 .said blockquote p{margin-top:.5rem;font-size:clamp(1.3rem,2.3vw,1.85rem);font-weight:300;line-height:1.3;letter-spacing:var(--dt);text-indent:-.42em;text-wrap:pretty}
 .said .more{margin-top:3.5rem;font-size:var(--t-s);color:var(--soft)}
-.by-turns footer{opacity:0;transition:opacity .5s}.by-turns p span{opacity:0;transition:opacity .8s calc(.3s + var(--in)*95ms)}
+.by-turns footer{opacity:0;transition:opacity .5s}.by-turns p span{opacity:0;transition:opacity 1.1s calc(.4s + var(--in)*150ms)}
 .by-turns .on :is(footer,p span){opacity:1}
 @media (max-width:760px){.said ul{display:block}.said li+li{margin-top:3.5rem}.said li:nth-child(even){margin-left:2.5rem}.said li:nth-child(odd){margin-right:2.5rem}}
 /* The endings. See src/finale.js. */
@@ -407,7 +407,7 @@ body:has(.thread.live){padding-bottom:6.5rem}
 .finale>div *{animation:none!important;transition:none!important}
 .thread text{fill:var(--fg);stroke:none;text-anchor:middle;font:300 clamp(1.02rem,2vw,1.6rem) var(--body);letter-spacing:.005em;opacity:0;transition:opacity .6s}
 .thread.telling text{opacity:1}
-.thread.telling tspan{animation:s-say 1.2s ease-out both}
+.thread.telling tspan{animation:s-say 1.6s ease-out both}
 @keyframes s-say{from{fill-opacity:0}}
 .thread::before{transform-origin:bottom}.thread.telling::before{transform:scaleY(2.4)}
 /* The other places to find me: chips threaded on a line. */

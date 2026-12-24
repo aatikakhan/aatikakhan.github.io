@@ -2,6 +2,9 @@
 title: Designing a marketplace that stays simple
 summary: What I’ve learned about keeping a complex product simple enough to run well.
 date: 2026-10
+updated: 2026-12-25
+search: Marketplace architecture, kept simple
+about: How to design a marketplace that stays simple: what to build first, what to leave out, and how to keep a complex product easy to run. By a founding engineer.
 series: System design 1 of 3
 ---
 
