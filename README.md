@@ -1,31 +1,56 @@
-# Aatika Khan · Portfolio
+# Aatika Khan's website
 
-This repository powers Aatika Khan’s black-and-white consulting portfolio. The site showcases global product engagements with a focus on mobile, backend, and cloud execution.
-
-## Tech Stack
-
-- React 19 with Vite for a fast, modern build pipeline
-- Framer Motion for reveal animations and interaction polish
-- Hand-crafted CSS with glassmorphism, grid overlays, and responsive layouts
-
-## Getting Started
+The source of [aatikakhan.github.io](https://aatikakhan.github.io/). A small Node script renders every page to plain HTML, so there's no framework to load and search engines get the full text.
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:5173, rebuilds on each page load
+npm run build   # writes dist/
+npm run check   # run after build: metadata, headings, structured data, links
+npm run og      # redraws the share images after a title change (needs Chrome)
 ```
 
-Open `http://localhost:5173` to explore the experience locally.
-
-## Production Build
+## Writing a post
 
 ```bash
-npm run build
-npm run preview
+npm run new "Title of the post"
 ```
 
-The optimized assets in `dist/` are ready for GitHub Pages or any static host.
+This makes `posts/title-of-the-post.md`, marked as a draft. The file name becomes the address.
 
-## Content Updates
+```
+---
+title: Title of the post
+summary: One or two sentences for the blog list and for Google. Aim for 70 to 160 characters.
+date: 2027-01-14
+draft: true
+---
 
-All narrative content lives in `src/content.js`. Update the data structures there to refresh navigation, experience, skills, and project highlights without changing component logic.
+Plain paragraphs, with **bold**, [links](https://example.com) and lists.
+
+## A heading
+
+![What the picture shows](/images/picture.jpg)
+```
+
+- Pictures go in `public/images/`.
+- With three or more `##` headings, the post gets a contents list.
+- `series:` is optional, for example `series: System design 1 of 3`.
+- Drafts show at `npm run dev` and never on the live site. To publish, delete the `draft: true` line and push to `master`.
+- **If this repository is public, so is every draft pushed to it.** Keep anything private on your computer.
+- No computer nearby? On GitHub, open `posts/`, choose Add file, and commit to `master`.
+- The blog list, search, sitemap and feed update themselves. A new post shares the blog's image until you run `npm run og`.
+
+## Where things live
+
+- `src/services.js`: one entry per service page
+- `src/content.js`: jobs, products, community, education, contact links
+- `posts/`: blog posts, one Markdown file each (`src/writing.js` turns them into pages)
+- `src/pages.js`: page templates and structured data
+- Client detail on this site must already be public. Don't add screenshots, module lists, figures or client data without the client's OK.
+- `src/demos.js`: the playable miniatures (Treasure Fox, PandaLogs, the chatbot), and `src/play.js`: the script that runs them
+- `src/styles.css`: styles, dark by default with a light theme
+
+Pushing to `master` deploys through GitHub Actions.
+
+`public/googleaf6ae0dbb962a14f.html` proves to Google Search Console who owns the site. Keep it.

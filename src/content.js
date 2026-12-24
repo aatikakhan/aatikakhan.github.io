@@ -1,133 +1,3 @@
-export const navigation = [
-  { label: 'Home', href: '/' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/#contact' },
-]
-
-export const positioningFilter = {
-  idealFor: [
-    'Founder-led startups (pre-seed → Series A)',
-    'Investor-backed AI or marketplace products',
-    'Teams building transactional or AI-native products',
-    'Companies needing full-stack execution ownership',
-  ],
-
-  notFor: [
-    'Maintenance-only development work',
-    'Feature factories without product ownership',
-    'Long enterprise outsourcing cycles',
-    'Non-product engineering roles',
-  ],
-}
-export const hero = {
-  name: 'Aatika Khan',
-  title: 'Fractional CTO · Founding Engineer',
-
-  statement:
-    'I build the product and the systems under it, from the first listing to production, for founders who need one person to own the engineering.',
-
-  highlights: [
-    {
-      label: 'Products Built',
-      value: '20+',
-      description:
-        'Shipped across the US, UK, Germany, Japan, Canada, and India.',
-    },
-    {
-      label: 'APIs',
-      value: '30+',
-      description: 'Production APIs designed and shipped.',
-    },
-    {
-      label: 'Current role',
-      value: 'Head of engineering',
-      description: 'Running a live marketplace at Treasure Fox as the only engineer.',
-    },
-  ],
-
-  status: {
-    current: 'Taking on fractional CTO work.',
-    availability: 'Open for consulting. US, UK, UAE, Singapore, and remote.',
-  },
-}
-
-const services = [
-  {
-    title: "AI Products",
-    blurb: "Search assistants, RAG systems, recommendations and AI workflows."
-  },
-  {
-    title: "Marketplace Platforms",
-    blurb: "Buying, selling, offers, messaging, subscriptions and payouts."
-  },
-  {
-    title: "Backend Systems",
-    blurb: "FastAPI, cloud infrastructure, APIs, databases and integrations."
-  },
-  {
-    title: "Fractional CTO",
-    blurb: "Head of engineering for a startup whose engineering team is one person."
-  }
-]
-
-export const about = {
-  tagline:
-    'I help founders turn ideas into revenue-generating AI products',
-
-  paragraphs: [
-    'Start from the outcome, not the feature list.',
-    'Ship a production-grade first version fast.',
-    'Measure everything, so the next release runs on data.',
-  ],
-
-  rituals: [
-    'Define outcome → not features',
-    'Ship production-grade MVPs fast',
-    'Instrument everything for growth + iteration',
-  ],
-}
-
-export const specialties = [
-  {
-    title: 'Stripe',
-    blurb:
-      'Payments, Connect accounts, payouts, and subscriptions.',
-  },
-  {
-    title: 'Ecommerce marketplaces',
-    blurb:
-      'Listings, offers, checkout, and reviews for buyers and dealers.',
-  },
-  {
-    title: 'App development',
-    blurb:
-      'Flutter apps, and FastAPI backends with Redis caching and background jobs.',
-  },
-  {
-    title: 'Vector databases',
-    blurb:
-      'Embedding search that only returns verified records.',
-  },
-]
-
-export const approachStages = [
-  {
-    title: '01 Align outcomes',
-    summary: 'Week one: outcome brief, risk map, and metric guardrails.',
-    signals: ['Outcome brief', 'Risk map'],
-  },
-  {
-    title: '02 Build the proof',
-    summary: 'Rapid cycles blending UX prototypes, product builds, and API wiring.',
-    signals: ['Clickable flows', 'Instrumented betas'],
-  },
-  {
-    title: '03 Launch & support',
-    summary: 'Release, QA automation, and support rituals in place.',
-    signals: ['Launch runbook', 'Live dashboards'],
-  },
-]
-
 export const experiences = [
   {
     role: 'Founding Engineer, Head of Engineering',
@@ -136,9 +6,9 @@ export const experiences = [
     summary:
       'Heading engineering as a one-person team on a B2B and B2C ecommerce marketplace for mid-century furniture. I own the app, the backend, the money flow, and the servers.',
     contributions: [
-      'Built 30+ REST APIs with FastAPI and PostgreSQL, and deployed them to AWS with Gunicorn, nginx, systemd, and GitHub Actions, with separate staging and production.',
-      'Put Redis in front of the busiest reads: the homepage feed, user profiles, seller pages, and plan checks. Feed keys carry a version number, so one counter bump clears every page. Carts live in Redis with a 7-day expiry. If Redis is down, reads fall back to PostgreSQL.',
-      'Moved slow work off the request. Bulk-upload scans run in a worker pool, with job state in PostgreSQL so a job can be cancelled or resumed. A 15-minute sweep, guarded by a Postgres advisory lock, releases seller payouts, with a systemd timer as backup.',
+      'Designed and built the backend with FastAPI and PostgreSQL, and deployed it to AWS with automated releases and separate staging and production.',
+      'Put Redis in front of the busiest pages, with a fallback to PostgreSQL if it goes down.',
+      'Moved slow work off the request. Bulk uploads run in the background and can be cancelled or resumed, and seller payouts are released on a schedule that can’t run twice at once.',
       'Made Stripe webhooks safe to repeat. Each event is logged once, failed events can retry, and payouts carry idempotency keys. Covers Connect accounts, payouts, and subscriptions.',
       'Shipped a photo scan that reads furniture with OpenAI and Gemini, then checks the result against verified records using vector search in PostgreSQL (pgvector).',
     ],
@@ -254,116 +124,6 @@ export const experiences = [
   },
 ]
 
-export const projects = [
-  {
-    name: 'Treasure Fox',
-    description:
-      'B2B and B2C ecommerce for mid-century furniture: identify a piece, list what you inherited, buy, and ship it.',
-
-    impact:
-      'The product I am heading now. The engineering notes are on the blog.',
-
-    stack: [
-      'FastAPI',
-      'AWS',
-      'OpenAI',
-      'Stripe',
-      'Flutter',
-    ],
-
-    url: 'https://treasurefox.ai/',
-  },
-
-  {
-    name: 'AI Marketplace Search Assistant',
-
-    description:
-      'Conversational AI search experience enabling natural language product discovery.',
-
-    impact:
-      'Semantic search, recommendations and context-aware product retrieval.',
-
-    stack: [
-      'OpenAI',
-      'RAG',
-      'FastAPI',
-      'Vector Search',
-    ],
-  },
-
-  {
-    name: 'Anuvad',
-
-    description:
-      'Enterprise-grade AI translation platform for PDF and document workflows.',
-
-    impact:
-      'Production deployment using FastAPI microservices and GCP.',
-
-    stack: [
-      'FastAPI',
-      'GenAI',
-      'GCP',
-    ],
-
-    url: 'https://anuvad.pro/',
-  },
-
-  {
-    name: 'Guardian AI',
-
-    description:
-      'AI-powered spam detection and cybersecurity assistant.',
-
-    impact:
-      'Presented in the Google Gemini AI Competition.',
-
-    stack: [
-      'Flutter',
-      'Firebase',
-      'GenAI',
-    ],
-
-    url: 'https://ai.google.dev/competition/projects/guaridan-ai',
-  },
-
-  {
-    name: 'uRyde',
-
-    description:
-      'Shared mobility app that matches riders with drivers for greener commutes.',
-
-    impact:
-      'Sign-in, rides, and user management on Firebase, with BLoC for state.',
-
-    stack: [
-      'Flutter',
-      'Firebase',
-      'BLoC',
-    ],
-
-    url: 'https://www.uryde.de/',
-  },
-
-  {
-    name: 'Machine+Love Invoice',
-
-    description:
-      'iOS invoicing app for traders and independent contractors.',
-
-    impact:
-      'Works offline, syncs when back online, and sells subscriptions in-app.',
-
-    stack: [
-      'iOS',
-      'RevenueCat',
-      'Hive',
-    ],
-
-    url: 'http://machinelove.co',
-  },
-]
-
 export const volunteering = [
   {
     role: 'Former Founding Director',
@@ -386,77 +146,103 @@ export const contact = {
   linkedin: 'https://linkedin.com/in/aatikakhan',
   twitter: 'https://x.com/_aatikakhan_',
   resume: 'https://docs.google.com/document/d/1bpBcVd-_sbq700t3dAhkYw1jkXmJXMuqYchZFTu2cdw/export?format=pdf',
-  description:
-    'I consult with founders, product leaders, and agencies across time zones. Book a strategy session to explore how we can accelerate your roadmap.',
-  note:
-    'Need a Founding Engineer? Whether you are validating an idea, building an MVP, or scaling an existing product, I can help move your product from concept to production.',
+  call: 'https://cal.com/aatikakhan/30min',
 }
 
-export const credibilitySignals = [
-  {
-    label: 'Category',
-    value: 'AI Systems + Marketplace Infrastructure',
-  },
-  {
-    label: 'Deployment Scale',
-    value: 'Production systems with payments + AI + infra',
-  },
-  {
-    label: 'Geography',
-    value: 'US · UK · Germany · Japan · India',
-  },
-  {
-    label: 'Engagement Style',
-    value: 'Embedded fractional founding engineer',
-  },
+export const education = [
+  { name: 'Bachelor of Engineering, Computer Engineering', org: 'Rizvi College of Engineering', period: 'Jul 2024 – Present' },
+  { name: 'Diploma in Engineering, Computer Engineering', org: 'Mohammed Haji Saboo Siddik Polytechnic', period: 'Jun 2016 – May 2019' },
 ]
 
-export const investorHook = {
-  title: 'What I actually do',
-  points: [
-    'Turn early ideas into production AI products in 2–8 weeks',
-    'Replace early engineering + architecture hires',
-    'Build systems ready for users, payments, and scaling from day one',
-    'Reduce technical risk for investors before funding or scaling',
-  ],
-}
-
-export const investmentMemo = {
-  title: 'What I deliver as a Fractional CTO',
-  points: [
-    'Production-ready MVPs with real users, payments, and scalable architecture',
-    'End-to-end ownership: backend, AI systems, infrastructure, and product delivery',
-    'Architecture that avoids rebuilds during scaling phases',
-    'AI systems that improve conversion, discovery, or operational efficiency',
-    'Weekly execution velocity with founder-aligned decision making',
-  ],
-}
-export const systemOwnership = [
-  '30+ production APIs designed and shipped',
-  'Full-stack ownership: backend, AI systems, infra, mobile',
-  'Marketplace systems with payments, subscriptions, and payouts',
-  'AI systems: semantic search, RAG, recommendations',
-  'Multi-region product exposure: US, UK, EU, Asia',
+export const products = [
+  {
+    name: 'Treasure Fox',
+    tags: 'marketplace ai payments backend mobile',
+    place: 'United States',
+    what: 'A marketplace for mid-century furniture. Photograph a piece, find out what it is, then buy, sell and ship it.',
+    did: 'Founding engineer. I built the backend, the app, the payments and the servers, and I run them.',
+    stack: 'Flutter, FastAPI, PostgreSQL, Redis, Stripe, AWS',
+    url: 'https://treasurefox.ai/',
+    study: '/work/treasure-fox/',
+  },
+  {
+    name: 'PandaLogs',
+    tags: 'ai regulated pharma compliance manufacturing lab dmpk apqr elogbook ebmr',
+    place: 'India',
+    what: 'A suite that takes pharma factories and labs off paper.',
+    did: 'Built the product. A step can’t be skipped and a signature can’t be missed, because the system won’t let the batch move on.',
+    stack: 'E-logbooks, e-signatures, offline sync, 21 CFR Part 11',
+    url: 'https://pandalogs.com/',
+    study: '/work/pandalogs/',
+  },
+  {
+    name: 'eBUYgumm',
+    tags: 'marketplace payments mobile',
+    place: 'United Kingdom',
+    what: 'A reselling marketplace for shops and individuals.',
+    did: 'Headed mobile. A redesigned listing flow and draft system helped people list about 50% faster.',
+    stack: 'Flutter, PayPal',
+    url: 'https://www.ebuygumm.co.uk/shop/Online_market_stall',
+  },
+  {
+    name: 'foriio',
+    tags: 'mobile',
+    place: 'Japan',
+    what: 'Portfolios and project management for creative professionals.',
+    did: 'Led the mobile app, including realtime messaging and project tracking with clients.',
+    stack: 'Flutter, realtime messaging',
+  },
+  {
+    name: 'uRyde',
+    tags: 'mobile',
+    place: 'Germany',
+    what: 'Shared rides for people and organisations.',
+    did: 'Built the app: sign-in, rides and user management.',
+    stack: 'Flutter, Firebase, BLoC',
+    url: 'https://www.uryde.de/',
+  },
+  {
+    name: 'Machine+Love Invoice',
+    tags: 'payments mobile',
+    place: 'Canada',
+    what: 'iOS invoicing for traders and independent contractors.',
+    did: 'Built it end to end with a UX designer. It works offline, syncs later and sells subscriptions in the app.',
+    stack: 'iOS, RevenueCat, Hive',
+    url: 'http://machinelove.co',
+  },
+  {
+    name: 'Easeyourlife',
+    tags: 'mobile',
+    place: 'India',
+    what: 'A delivery app for people on the ground.',
+    did: 'Rebuilt task and payment tracking. On-time task delivery went up 22%.',
+    stack: 'Flutter, Firebase, geolocation',
+    url: 'https://www.easeyourlife.in/',
+  },
+  {
+    name: 'DashX',
+    tags: 'mobile',
+    place: 'India',
+    what: 'No-code analytics, content and marketing tools.',
+    did: 'Built and open-sourced the Flutter analytics plugin, which cut setup from days to minutes.',
+    stack: 'Flutter, native SDKs',
+    url: 'https://dashx.com/',
+  },
+  {
+    name: 'Anuvad',
+    tags: 'ai backend',
+    place: 'Own project',
+    what: 'AI translation for documents that keeps their formatting.',
+    did: 'Built the FastAPI services and deployed them on Google Cloud.',
+    stack: 'FastAPI, LLMs, Google Cloud',
+  },
+  {
+    name: 'Guardian AI',
+    tags: 'ai mobile',
+    place: 'Google Gemini competition',
+    what: 'An assistant that spots spam and scams.',
+    did: 'Built the mobile app and entered it in the Gemini API Developer Competition.',
+    stack: 'Flutter, Firebase, Gemini',
+    url: 'https://ai.google.dev/competition/projects/guaridan-ai',
+  },
 ]
-
-export const caseStudyTemplate = {
-  problem: '',
-  constraints: '',
-  ownership: '',
-  architecture: '',
-  outcome: '',
-  impact: '',
-}
-export const notFor = [
-  'Pure maintenance contracts',
-  'Non-product technical work',
-  'Long enterprise outsourcing cycles',
-  'Feature-only execution without ownership',
-]
-
-export const externalProof = {
-  note:
-    'Built and shipped production systems used across multiple global markets including US, UK, EU, and Asia.',
-  github: 'https://github.com/aatikakhan',
-  linkedin: 'https://linkedin.com/in/aatikakhan',
-}
